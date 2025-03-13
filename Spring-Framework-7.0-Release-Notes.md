@@ -102,6 +102,7 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields and related type usages. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration and the capability to specify generic type, array and vararg elements nullness. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
 
+
 ### Programmatic Bean Registration
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class.
@@ -109,3 +110,7 @@ Similarly, `@Bean` methods should declare the most concrete type as their return
 Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
 
 This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with those cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
+
+### `Optional` support with null-safe and Elvis operators in SpEL expressions
+
+The java `Optional` type is now better supported in SpEL expressions. Not only you can now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional), but you can also [use the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to navigate in expressions.
