@@ -78,6 +78,10 @@ The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popul
 This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround.
 As of this version, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
 
+### HttpHeaders changes
+
+The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs and many map-like operations do not behave nor perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
+
 ## New and Noteworthy
 
 ### Null Safety
