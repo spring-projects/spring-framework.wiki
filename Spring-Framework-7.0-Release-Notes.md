@@ -44,6 +44,28 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details on how to migrate in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html#null-safety-migrating).
 
+
+### HttpHeaders changes
+
+The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs and many map-like operations do not behave nor perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
+
+
+### Servlet 6.1 and WebSocket 2.2 baselines
+
+Spring Framework 7.0 adopted Jakarta Servlet 6.1 and WebSocket 2.2 as new baselines for web applications.
+In practice, this means that applications should be deployed on recent Servlet containers like Tomcat 11+ and Jetty 12.1+.
+
+We also took this opportunity to update our HTTP mock support  with `MockHttpServletRequest`/`MockHttpServletResponse`, better aligning with the behavior described in the Servlet API. This is especially relevant when using `null` names and values in HTTP headers.
+
+
+### kotlinx.serialization JSON support
+
+The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency.
+This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround.
+As of this version, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
+
+
+
 ### GraalVM Native applications
 
 Spring Framework 7.0 switches to the unified reachability metadata format, being adopted by the GraalVM community.
@@ -72,15 +94,7 @@ reflection only, you can safely remove those hints in favor of a simple type hin
 
 More details on the related changes in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
 
-### kotlinx.serialization JSON support
 
-The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency.
-This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround.
-As of this version, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
-
-### HttpHeaders changes
-
-The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs and many map-like operations do not behave nor perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
 
 ## New and Noteworthy
 
