@@ -102,6 +102,14 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields and related type usages. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration and the capability to specify generic type, array and vararg elements nullness. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
 
+### API versioning support in web applications
+
+As of 7.0, server web applications can map version-specific routes to different controller methods by declaring a version range in `@RequestMapping` annotations. Versions can be resolved from multiple sources, like the request URL path, a header value, etc.
+
+Web clients also support version when sending request to REST APIs.
+
+This is work in progress, see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565).
+
 
 ### Programmatic Bean Registration
 
