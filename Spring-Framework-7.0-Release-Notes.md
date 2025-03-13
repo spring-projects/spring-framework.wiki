@@ -76,7 +76,7 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency.
 This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround.
-As of this version, the Kotlinx Serialization JSON codecs and converters will not be auto-detected and configured when the library is on the classpath. Support is still present in Framework, but developers will need to manually configure it. 
+As of this version, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
 
 ## New and Noteworthy
 
