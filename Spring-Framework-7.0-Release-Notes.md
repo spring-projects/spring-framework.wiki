@@ -121,4 +121,4 @@ This major version introduces a new programmatic bean registration mechanism wit
 
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
-The java `Optional` type is now better supported in SpEL expressions. Not only you can now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional), but you can also [use the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to navigate in expressions.
+The java `Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional), but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
