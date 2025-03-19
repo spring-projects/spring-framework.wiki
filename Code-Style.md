@@ -423,4 +423,4 @@ Use AssertJ for assertions.
 
 ### Mocking
 
-Use the BDD Mockito support.
+Use Mockito for mocks and spies.
