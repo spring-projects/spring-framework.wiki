@@ -102,6 +102,17 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields and related type usages. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration and the capability to specify generic type, array and vararg elements nullness. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
 
+### Class-File API usage for Java 24+ apps
+
+Spring Framework is reading class bytecode to collect metadata information about the application code.
+We are historically using a reduced ASM fork for this purpose, through the `MetadataReaderFactory` and `MetadataReader` types in the `org.springframework.core.type.classreading` package.
+While Spring applications have no direct exposure to this API, this is especially useful when parsing `@Configuration` classes, or looking for annotations on application code.
+
+Java 24 introduced a [new Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode.
+We are adopting this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in spring-core.
+This should be completely transparent for applications.
+
+
 ### API versioning support in web applications
 
 As of 7.0, server web applications can map version-specific routes to different controller methods by declaring a version range in `@RequestMapping` annotations. Versions can be resolved from multiple sources, like the request URL path, a header value, etc.
