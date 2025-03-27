@@ -5,6 +5,7 @@ _This is a preview of the Spring Framework 7.0 release, scheduled for November 2
 ### Baseline upgrades
 
 Spring Framework 7.0 does not change the JDK baseline, expecting a JDK 17-27 compatibility range.
+
 This new generation raises its minimum requirements with the following libraries:
 
 * Jakarta EE 11 (Tomcat 11+)
@@ -26,6 +27,7 @@ Annotations in the `javax.annotation` and `javax.inject` packages are no longer 
 
 Several path mapping options have been marked for removal since 6.0. They are now removed completely.
 This includes:
+
 * `suffixPatternMatch`/`registeredSuffixPatternMatch` for annotated controller methods
 * `trailingSlashMatch` for extensions of `AbstractHandlerMapping`
 * `favorPathExtension`/`ignoreUnknownPathExtensions` and underlying `PathExtensionContentNegotiationStrategy` and `ServletPathExtensionContentNegotiationStrategy` for content negotiation, configurable through `ContentNegotiationManagerFactoryBean` and in the MVC Java config
@@ -34,6 +36,7 @@ This includes:
 #### Other removals
 
 Many other APIs and features were removed as part of [#33809](https://github.com/spring-projects/spring-framework/issues/33809), including:
+
 * `ListenableFuture` in favor of `CompletableFuture`
 * OkHttp3 support
 * WebJars support with `org.webjars:webjars-locator-core` in favor of `org.webjars:webjars-locator-lite`
@@ -41,99 +44,78 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 ### Deprecations
 
-* the `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
-* The Kotlin team has shared there intention to remove the JSR 223 support in a future Kotlin 2.x release. As a result, Kotlin scripts template support in Spring has been deprecated. 
+* The `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely, but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
+* The Kotlin team has shared their intention to remove JSR 223 support in a future Kotlin 2.x release. As a result, the templating support for Kotlin scripts in Spring has been deprecated.
 
 ### Null Safety
 
 Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details on how to migrate in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html#null-safety-migrating).
 
-
 ### HttpHeaders changes
 
-The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs and many map-like operations do not behave nor perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
-
+The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs, and many map-like operations do not behave or perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
 
 ### Servlet 6.1 and WebSocket 2.2 baselines
 
-Spring Framework 7.0 adopted Jakarta Servlet 6.1 and WebSocket 2.2 as new baselines for web applications.
-In practice, this means that applications should be deployed on recent Servlet containers like Tomcat 11+ and Jetty 12.1+.
+Spring Framework 7.0 adopted Jakarta Servlet 6.1 and WebSocket 2.2 as new baselines for web applications. In practice, this means that applications should be deployed on recent Servlet containers like Tomcat 11+ and Jetty 12.1+.
 
-We also took this opportunity to update our HTTP mock support  with `MockHttpServletRequest`/`MockHttpServletResponse`, better aligning with the behavior described in the Servlet API. This is especially relevant when using `null` names and values in HTTP headers.
-
+We also took this opportunity to update our HTTP mock support with `MockHttpServletRequest`/`MockHttpServletResponse`, better aligning with the behavior described in the Servlet API. This is especially relevant when using `null` names and values in HTTP headers.
 
 ### kotlinx.serialization JSON support
 
-The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency.
-This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround.
-As of this version, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
-
-
+The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency. This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
 
 ### GraalVM Native applications
 
 Spring Framework 7.0 switches to the unified reachability metadata format, being adopted by the GraalVM community.
 Applications contributing `RuntimeHints` should apply the following changes:
 
-The resource hints syntax has changed from a `java.util.regex.Pattern` format to a ["glob pattern" format](https://www.graalvm.org/jdk23/reference-manual/native-image/metadata/#resource-metadata-in-json). In practice, applications might need to change their resource hints registrations if they were using wildcards. Previously, `"/files/*.ext"` matched both `"/files/a.ext"` and `"/files/folder/b.txt"`. The new behavior matches only the former. To match both, you will need to use `"/files/**/*.ext"` instead.
-Registration of "excludes" has been removed completely.
+The resource hints syntax has changed from a `java.util.regex.Pattern` format to a ["glob pattern" format](https://www.graalvm.org/jdk23/reference-manual/native-image/metadata/#resource-metadata-in-json). In practice, applications might need to change their resource hints registrations if they were using wildcards. Previously, `"/files/*.ext"` matched both `"/files/a.ext"` and `"/files/folder/b.txt"`. The new behavior matches only the former. To match both, you will need to use `"/files/**/*.ext"` instead. Registration of "excludes" has been removed completely.
 
-Registering a reflection hint for a type now implies methods, constructors and fields introspection.
-As a result, `ExecutableMode.INTROSPECT`, and all `MemberCategory` values except `MemberCategory.INVOKE_*` are being deprecated.
-They have no replacement, as registering a type hint is enough.
+Registering a reflection hint for a type now implies methods, constructors and fields introspection. As a result, `ExecutableMode.INTROSPECT`, and all `MemberCategory` values except `MemberCategory.INVOKE_*` have been deprecated. They have no replacement, as registering a type hint is enough.
 
 In practice, it is enough to replace this:
 
-```
+```java
 hints.reflection().registerType(MyType.class, MemberCategory.DECLARED_FIELDS);
 ```
 
-By this:
-```
+With this:
+
+```java
 hints.reflection().registerType(MyType.class);
 ```
 
-As for `MemberCategory.PUBLIC_FIELDS` and `MemberCategory.DECLARED_FIELDS`, values were replaced by `INVOKE_PUBLIC_FIELDS` and `INVOKE_DECLARED_FIELDS` to make their original intent clearer and align with the rest of the API. Note, if you were using those values for
-reflection only, you can safely remove those hints in favor of a simple type hint.
+As for `MemberCategory.PUBLIC_FIELDS` and `MemberCategory.DECLARED_FIELDS`, those constants were replaced by `INVOKE_PUBLIC_FIELDS` and `INVOKE_DECLARED_FIELDS` to make their original intent clearer and to align with the rest of the API. Note, if you were using those values for reflection only, you can safely remove those hints in favor of a simple type hint.
 
 More details on the related changes in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
-
-
 
 ## New and Noteworthy
 
 ### Null Safety
 
-The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields and related type usages. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration and the capability to specify generic type, array and vararg elements nullness. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
+The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
 
 ### Class-File API usage for Java 24+ apps
 
-Spring Framework is reading class bytecode to collect metadata information about the application code.
-We are historically using a reduced ASM fork for this purpose, through the `MetadataReaderFactory` and `MetadataReader` types in the `org.springframework.core.type.classreading` package.
-While Spring applications have no direct exposure to this API, this is especially useful when parsing `@Configuration` classes, or looking for annotations on application code.
+Spring Framework reads class bytecode to collect metadata about the application code. Historically we have used a reduced ASM fork for this purpose, through the `MetadataReaderFactory` and `MetadataReader` types in the `org.springframework.core.type.classreading` package. Although Spring applications typically have no direct exposure to this API, this is especially useful when parsing `@Configuration` classes or looking for annotations on application code.
 
-Java 24 introduced a [new Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode.
-We are adopting this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in spring-core.
-This should be completely transparent for applications.
-
+Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode. Spring Framework 7.0 adopts this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in `spring-core`. This should be completely transparent for applications.
 
 ### API versioning support in web applications
 
 As of 7.0, server web applications can map version-specific routes to different controller methods by declaring a version range in `@RequestMapping` annotations. Versions can be resolved from multiple sources, like the request URL path, a header value, etc.
 
-Web clients also support version when sending request to REST APIs.
+Web clients also support versions when sending requests to REST APIs.
 
-This is work in progress, see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565).
-
+This is work in progress; see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565).
 
 ### Programmatic Bean Registration
 
-Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class.
-Similarly, `@Bean` methods should declare the most concrete type as their return type.
-Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
+Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
 
-This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with those cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
+This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
 
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
-The java `Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional), but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
+The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
