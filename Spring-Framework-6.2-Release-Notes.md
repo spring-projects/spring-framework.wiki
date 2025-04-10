@@ -73,6 +73,8 @@ Static resource locations configured as a String now have a  trailing slash appe
 
 `org.webjars:webjars-locator-core` support implemented in `WebJarsResourceResolver` is deprecated due to efficiency issues as of Spring Framework 6.2 and is superseded by `org.webjars:webjars-locator-lite` support implemented in `LiteWebJarsResourceResolver`.
 
+WebFlux endpoints returning empty response bodies (like `Mono.empty()`) will not write "Content-Type" headers anymore as this was an invalid behavior (see [#32622](https://github.com/spring-projects/spring-framework/pull/32622)).
+
 ### Messaging Applications
 
 The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTaskLimit` semantics when using its default executor: Core threads always stay alive now, with only surplus consumers (between `concurrentConsumers` and `maxConcurrentConsumers`) timing out after the specified number of idle receives. Only in combination with a `maxMessagesPerTask` does `idleReceivesPerTaskLimit` have an effect on core consumers as well, as inferred for an external thread pool for dynamic rescheduling of all consumer tasks.
