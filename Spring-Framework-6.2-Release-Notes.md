@@ -27,7 +27,7 @@ The core container will now consistently reject invalid `@Configuration` class s
 
 6.2 revises the core container's internal locking arrangement for a mix of strict and lenient locking. Background bean initialization (as mentioned below) always operates with lenient locking, next to the main bootstrap thread which applies strict locking. For any other threads hitting the application context at startup, the container tries to infer appropriate locking with a preference for lenient; as of 6.2.6, this can be overridden with `spring.locking.strict=true` (as a JVM system property or in a `spring.properties` file in the root of the classpath) to restore previous behavior.
 
-Component scanning comes with internal jar caching now which is beneficial for repeated component scan attempts. However, this can cause regressions if such caching is unexpected: As of 6.2.6, you may revert to the previous behavior through `setUseCaches(false)` on `PathMatchingResourcePatternResolver`.
+Classpath scanning comes with internal jar caching now which is beneficial for repeated component scan attempts. However, this can cause regressions if such caching is unexpected: As of 6.2.6, you may revert to the previous behavior through `setUseCaches(false)` on `PathMatchingResourcePatternResolver`.
 
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
 
