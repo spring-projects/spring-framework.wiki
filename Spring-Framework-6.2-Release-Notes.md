@@ -25,9 +25,13 @@ The core container will now consistently reject invalid `@Configuration` class s
 
 6.2 also comes with deeper generic type matching. If an injection point that previously matched does not match anymore, double-check your generic signatures at that injection point (e.g. your constructor argument) and for the bean type on the bean definition (e.g. the return type of your `@Bean` method). Spring is effectively less lenient in accepting fallback matches now, insisting on the resolvable part of the type signature to match even if the remaining part is leniently accepted with unresolvable type variables or wildcards.
 
+6.2 revises the core container's internal locking arrangement for a mix of strict and lenient locking. Background bean initialization (as mentioned below) always operates with lenient locking, next to the main bootstrap thread which applies strict locking. For any other threads hitting the application context at startup, the container tries to infer appropriate locking with a preference for lenient; as of 6.2.6, this can be overridden with `spring.locking.strict=true` (as a JVM system property or in a `spring.properties` file in the root of the classpath) to restore previous behavior.
+
+Component scanning comes with internal jar caching now which is beneficial for repeated component scan attempts. However, this can cause regressions if such caching is unexpected: As of 6.2.6, you may revert to the previous behavior through `setUseCaches(false)` on `PathMatchingResourcePatternResolver`.
+
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
 
-We've made it clearer that bean definition overriding is discouraged in production code, and the container now logs each override at `INFO` level. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
+We've also made it clearer that bean definition overriding is discouraged in production code, and the container now logs each override at `INFO` level. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
 
 ### Property Placeholder Resolution
 
@@ -81,7 +85,6 @@ The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTas
 
 STOMP over WebSocket configuration now orders components it declares at 0 in order to be ahead of Boot's WebServerStartStopLifecycle default phase. See [#27519](https://github.com/spring-projects/spring-framework/issues/27519)
 
-
 ### Testing
 
 Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details. If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
@@ -90,6 +93,7 @@ Support for HtmlUnit has moved to a new major release that requires some changes
 ## New and Noteworthy
 
 ### Support for escaping property placeholders
+
 Property placeholders are a way to replace a property from the environment in an arbitrary String.
 Assuming that `customer.name` is set to `"John Smith"` in the `Environment`, `"Customer ${customer.name}"` would resolve to `"Customer John Smith"`.
 There are corner cases where you’d like to retain the original value rather than having it resolved.
