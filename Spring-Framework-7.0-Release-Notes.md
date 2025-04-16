@@ -110,6 +110,29 @@ Web clients also support versions when sending requests to REST APIs.
 
 This is work in progress; see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565).
 
+### Registry for HTTP Interface Proxies
+
+[`HttpServiceProxyFactory` makes it easy to create a proxy for an HTTP interface](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface).
+However, it's clear from community feedback that more needs to be done to help with creating tens, maybe hundreds of HTTP service proxies.
+With this feature, each service can be associated with a suitably configured HTTP client and expose the service as a bean to the application.
+
+Here is an example of the new `@ImportHttpServices` that allows you to declare, detect and configure entire groups of HTTP services easily:
+
+```java
+@Configuration(proxyBeanMethods = false)
+@ImportHttpServices(group = "weather", types = {FreeWeather.class, CommercialWeather.class})
+@ImportHttpServices(group = "user", types = {UserServiceInternal.class, UserServiceOfficial.class})
+static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
+
+	@Bean
+	public RestClientHttpServiceGroupConfigurer groupConfigurer() {
+		return groups -> groups.filterByName("weather", "user")
+				.configureClient((group, builder) -> builder.defaultHeader("User-Agent", "My-Application"));
+	}
+
+}
+```
+
 ### Programmatic Bean Registration
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
