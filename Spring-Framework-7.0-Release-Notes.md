@@ -114,7 +114,7 @@ This is work in progress; see the [main issue tracking the API versioning theme]
 
 [`HttpServiceProxyFactory` makes it easy to create a proxy for an HTTP interface](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface).
 However, it's clear from community feedback that more needs to be done to help with creating tens, maybe hundreds of HTTP service proxies.
-With this feature, each service can be associated with a suitably configured HTTP client and expose the service as a bean to the application.
+With this feature, each service can be associated with a suitably configured HTTP client, and the service can be exposed as a bean to the application.
 
 Here is an example of the new `@ImportHttpServices` that allows you to declare, detect and configure entire groups of HTTP services easily:
 
