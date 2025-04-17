@@ -90,6 +90,12 @@ As for `MemberCategory.PUBLIC_FIELDS` and `MemberCategory.DECLARED_FIELDS`, thos
 
 More details on the related changes in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
 
+
+### CORS Pre-flight requests behavior change
+
+As of [#31839](https://github.com/spring-projects/spring-framework/issues/31839), CORS Pre-Flight requests are not rejected anymore when the CORS configuration is empty.
+
+
 ## New and Noteworthy
 
 ### Null Safety
