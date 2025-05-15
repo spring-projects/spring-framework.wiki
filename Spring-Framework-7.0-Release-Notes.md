@@ -115,7 +115,7 @@ As of 7.0, server web applications can map version-specific routes to different 
 
 Web clients also support versions when sending requests to REST APIs.
 
-This is work in progress; see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565).
+This is work in progress; see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565) and the [API version reference documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc/mvc-config/api-version.html#page-title).
 
 ### Registry for HTTP Interface Proxies
 
