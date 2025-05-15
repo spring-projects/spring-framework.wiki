@@ -65,11 +65,13 @@ We also took this opportunity to update our HTTP mock support with `MockHttpServ
 
 ### Jackson 3.x support
 
-As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x. Support for the Jackson 2.x generation has been deprecated in Spring Framework and our current plan is to disable its auto-detection in 7.1, and remove its support entirely in 7.2.
+As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x.
+Support for the Jackson 2.x generation has been deprecated in Spring Framework, and our current plan is to disable its auto-detection in 7.1, and remove its support entirely in 7.2.
 
-Jackson 3.x uses a new `tools.jackson` package, which differs from the usual `com.fasterxml.jackson`. Classes from the  for "jackson-annotation" artifact (`@JsonView`, `@JsonTypeInfo`) keep using `com.fasterxml.jackson` to make the upgrade experience easier.
+Jackson 3.x uses a new `tools.jackson` package, which differs from the usual `com.fasterxml.jackson`.
+Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo`) remain in the `com.fasterxml.jackson` package for easier upgrade.
 
-There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend to use Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others.
+There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others as replacements.
 
 ### kotlinx.serialization JSON support
 
