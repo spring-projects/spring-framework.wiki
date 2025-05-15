@@ -47,6 +47,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 * The `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely, but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
 * The Kotlin team has shared their intention to remove JSR 223 support in a future Kotlin 2.x release. As a result, the templating support for Kotlin scripts in Spring has been deprecated.
 * JUnit 4 support in the Spring TestContext Framework is now deprecated in favor of the [SpringExtension](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension) for [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/#writing-tests). Deprecated classes include  the `SpringRunner`, `SpringClassRule`, `SpringMethodRule`, `AbstractJUnit4SpringContextTests`, `AbstractTransactionalJUnit4SpringContextTests`, and related support classes.
+* Jackson 2.x support has been deprecated in favor of Jackson 3.x, see [#33798](https://github.com/spring-projects/spring-framework/issues/33798)
 
 ### Null Safety
 
@@ -61,6 +62,14 @@ The `HttpHeaders` API has been revisited in 7.0; this class does not extend the 
 Spring Framework 7.0 adopted Jakarta Servlet 6.1 and WebSocket 2.2 as new baselines for web applications. In practice, this means that applications should be deployed on recent Servlet containers like Tomcat 11+ and Jetty 12.1+.
 
 We also took this opportunity to update our HTTP mock support with `MockHttpServletRequest`/`MockHttpServletResponse`, better aligning with the behavior described in the Servlet API. This is especially relevant when using `null` names and values in HTTP headers.
+
+### Jackson 3.x support
+
+As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x. Support for the Jackson 2.x generation has been deprecated in Spring Framework and our current plan is to disable its auto-detection in 7.1, and remove its support entirely in 7.2.
+
+Jackson 3.x uses a new `tools.jackson` package, which differs from the usual `com.fasterxml.jackson`. Classes from the  for "jackson-annotation" artifact (`@JsonView`, `@JsonTypeInfo`) keep using `com.fasterxml.jackson` to make the upgrade experience easier.
+
+There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend to use Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others.
 
 ### kotlinx.serialization JSON support
 
