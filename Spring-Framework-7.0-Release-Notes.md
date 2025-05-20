@@ -73,6 +73,12 @@ Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo
 
 There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others as replacements.
 
+More details on the changes between Jackson 2 and 3:
+ - [Original overall planning doc](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-1)
+ - [Default setting changes](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-2)
+ - [Naming changes](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-6)
+ - [All issues resolved for 3.0](https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0)
+
 ### kotlinx.serialization JSON support
 
 The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency. This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
