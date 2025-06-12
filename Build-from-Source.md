@@ -10,13 +10,11 @@ for the build system.
 ### Before You Start
 
 To build you will need [Git](https://docs.github.com/en/get-started/quickstart/set-up-git) and
-[JDK 17](https://adoptium.net/) and [JDK 21](https://jdk.java.net/21/) in a [location detected by Gradle toolchain support](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection). Be sure
-that your `JAVA_HOME` environment variable points to the `jdk17` folder extracted
-from the JDK download. You can check which Java installations are detected by gradle by running `./gradlew -q javaToolchains` in the project root. If your local installation is not detected, you can declare it in your `$HOME/.gradle/gradle.properties` file by adding the following property: `org.gradle.java.installations.paths=/path/to/java21/,/path/to/other/java/install/` ([see Gradle documentation](https://docs.gradle.org/current/userguide/toolchains.html#sec:custom_loc)).
+[JDK 24](https://bell-sw.com/pages/downloads/#jdk-24).
 
-For users of SDKMAN, Spring Framework provides `.sdkmanrc` files that set up JDK 17 correctly.
+For users of SDKMAN, Spring Framework provides `.sdkmanrc` files that configures the current Java version in your console.
 Simply use `sdk env` to do so.
-This command is also available in the 5.3 branch, which uses JDK 8.
+This command is also available in the 6.2 branch, which uses JDK 17.
 
 
 ### Get the Source Code
