@@ -130,6 +130,12 @@ Spring Framework reads class bytecode to collect metadata about the application 
 
 Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode. Spring Framework 7.0 adopts this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in `spring-core`. This should be completely transparent for applications.
 
+### Retry support in the spring-core module
+
+The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time.
+We have decided that it was time to trim unnecessary features, revisit some of its API and merge the resulting work into the "spring-core" module of Spring Framework.
+This new Retry support is located in the `org.springframework.core.retry` package, we will update the reference documentation soon.
+
 ### API versioning support in web applications
 
 As of 7.0, server web applications can map version-specific routes to different controller methods by declaring a version range in `@RequestMapping` annotations. Versions can be resolved from multiple sources, like the request URL path, a header value, etc.
