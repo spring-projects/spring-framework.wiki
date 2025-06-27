@@ -11,7 +11,7 @@ This new generation raises its minimum requirements with the following libraries
 * Jakarta EE 11 (Tomcat 11+)
 * Kotlin 2.x, see [#33629](https://github.com/spring-projects/spring-framework/issues/33629)
 * JSONassert 2.0, see [#33799](https://github.com/spring-projects/spring-framework/issues/33799)
-* GraalVM 23 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/).
+* GraalVM 24 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/).
 
 ### Removed APIs
 
