@@ -136,19 +136,15 @@ The Spring team has been working on the [Spring Retry project](https://github.co
 We have decided that it was time to trim unnecessary features, revisit some of its API and merge the resulting work into the "spring-core" module of Spring Framework.
 This new Retry support is located in the `org.springframework.core.retry` package, we will update the reference documentation soon.
 
-### API versioning support in web applications
+### API versioning
 
-As of 7.0, Spring MVC and WebFlux provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account an API version. You can configure how the API version is resolved and parsed, mark versions as deprecated, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. 
+Spring MVC and WebFlux now provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account the API version of the request. You can configure how the API version is resolved, parsed, and validated, mark versions as deprecated in order to notify clients, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. On the testing side, there is support in `WebTestClient` as well as in MockMvc.
 
 For more details see the reference docs for [Spring MVC](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc-versioning.html) and [WebFlux](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webflux-versioning.html).
 
-### Registry for HTTP Interface Proxies
+### HTTP Interface Client Config
 
-[`HttpServiceProxyFactory` makes it easy to create a proxy for an HTTP interface](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface).
-However, it's clear from community feedback that more needs to be done to help with creating tens, maybe hundreds of HTTP service proxies.
-With this feature, each service can be associated with a suitably configured HTTP client, and the service can be exposed as a bean to the application.
-
-Here is an example of the new `@ImportHttpServices` that allows you to declare, detect and configure entire groups of HTTP services easily:
+There is now dedicated support for HTTP interface client configuration that can significantly simplify the required configuration especially when you work with many HTTP interfaces and target hosts. This is done through `@ImportHttpServices` declarations that let applications focus on identifying HTTP Services by group, and customizing the client for each group, while the framework transparently creates a registry of client proxies, and declares each proxy as a bean. For example:
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -164,6 +160,8 @@ static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
 
 }
 ```
+
+For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface-group-config).
 
 ### Programmatic Bean Registration
 
