@@ -163,6 +163,11 @@ static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
 
 For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface-group-config).
 
+### HTTP Interface Client support for `InputStream` and `OutputStream`
+
+It is now possible to provide an `OutputStream` for the request body through an `StreamingHttpOutputMessage.Body` method parameter, and also to consume the response through an `InputStream` or `ResponseEntity<InputStream>` return value.
+
+
 ### Programmatic Bean Registration
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
