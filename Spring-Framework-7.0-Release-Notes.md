@@ -113,7 +113,7 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 As of [#31839](https://github.com/spring-projects/spring-framework/issues/31839), CORS Pre-Flight requests are not rejected anymore when the CORS configuration is empty.
 
-### WebClient behavior changes for Reactor client
+### `WebClient` behavior changes for Reactor client
 
 As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), the Reactor client (when used with `WebClient`) will automatically opt-in for the system properties for proxy configuration, `https.proxyHost` and `https.proxyPort`.
 
@@ -138,11 +138,9 @@ This new Retry support is located in the `org.springframework.core.retry` packag
 
 ### API versioning support in web applications
 
-As of 7.0, server web applications can map version-specific routes to different controller methods by declaring a version range in `@RequestMapping` annotations. Versions can be resolved from multiple sources, like the request URL path, a header value, etc.
+As of 7.0, Spring MVC and WebFlux provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account an API version. You can configure how the API version is resolved and parsed, mark versions as deprecated, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. 
 
-Web clients also support versions when sending requests to REST APIs.
-
-This is work in progress; see the [main issue tracking the API versioning theme](https://github.com/spring-projects/spring-framework/issues/34565) and the [API version reference documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc/mvc-config/api-version.html#page-title).
+For more details see the reference docs for [Spring MVC](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc-versioning.html) and [WebFlux](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webflux-versioning.html).
 
 ### Registry for HTTP Interface Proxies
 
