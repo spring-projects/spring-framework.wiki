@@ -5,13 +5,17 @@ _This is a preview of the Spring Framework 7.0 release, scheduled for November 2
 ### Baseline upgrades
 
 Spring Framework 7.0 does not change the JDK baseline, expecting a JDK 17-27 compatibility range.
+At the same time, it introduces a Jakarta EE 11 and Kotlin 2.2 baseline and embraces GraalVM 24+.
 
-This new generation raises its minimum requirements with the following libraries:
+Specifically, this new generation raises its minimum requirements with the following providers and libraries:
 
-* Jakarta EE 11 (Tomcat 11+)
-* Kotlin 2.x, see [#33629](https://github.com/spring-projects/spring-framework/issues/33629)
+* Servlet 6.1 (Tomcat 11.0)
+* JPA 3.2 (Hibernate ORM 7.0)
+* Bean Validation 3.1 (Hibernate Validator 9.0)
+* GraalVM 24 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
+* Netty 4.2, see [#34996](https://github.com/spring-projects/spring-framework/pull/34996)
+* Kotlin 2.2, see [#33629](https://github.com/spring-projects/spring-framework/issues/33629)
 * JSONassert 2.0, see [#33799](https://github.com/spring-projects/spring-framework/issues/33799)
-* GraalVM 24 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/).
 
 ### Removed APIs
 
@@ -38,9 +42,8 @@ This includes:
 Many other APIs and features were removed as part of [#33809](https://github.com/spring-projects/spring-framework/issues/33809), including:
 
 * `ListenableFuture` in favor of `CompletableFuture`
-* OkHttp3 support
 * WebJars support with `org.webjars:webjars-locator-core` in favor of `org.webjars:webjars-locator-lite`
-
+* OkHttp3 support
 
 ### Deprecations
 
@@ -64,6 +67,12 @@ The `HttpHeaders` API has been revisited in 7.0; this class does not extend the 
 Spring Framework 7.0 adopted Jakarta Servlet 6.1 and WebSocket 2.2 as new baselines for web applications. In practice, this means that applications should be deployed on recent Servlet containers like Tomcat 11+ and Jetty 12.1+.
 
 We also took this opportunity to update our HTTP mock support with `MockHttpServletRequest`/`MockHttpServletResponse`, better aligning with the behavior described in the Servlet API. This is especially relevant when using `null` names and values in HTTP headers.
+
+### JPA 3.2 and Hibernate ORM 7.0
+
+JPA 3.2 introduces a new arrangement for dependency injection: An `EntityManagerFactory` as well as its shared `EntityManager` reference can be generally injected via `@Inject`/`@Autowired` now, including qualifier support for selecting a specific persistence unit.
+
+Spring Framework 7.0 also embraces Hibernate ORM 7.0 as a JPA provider, with the native Hibernate support formerly living in `org.springframework.orm.hibernate5` having migrated to the `orm.jpa.hibernate` package. Note that only the capabilities that make sense in addition to JPA itself are being continued: `LocalSessionFactoryBean/Builder`, `HibernateTransactionManager`, `SpringBeanContainer`, `SpringSessionContext`.
 
 ### Jackson 3.x support
 
@@ -110,7 +119,6 @@ As for `MemberCategory.PUBLIC_FIELDS` and `MemberCategory.DECLARED_FIELDS`, thos
 
 More details on the related changes in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
 
-
 ### CORS Pre-flight requests behavior change
 
 As of [#31839](https://github.com/spring-projects/spring-framework/issues/31839), CORS Pre-Flight requests are not rejected anymore when the CORS configuration is empty.
@@ -132,11 +140,24 @@ Spring Framework reads class bytecode to collect metadata about the application 
 
 Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode. Spring Framework 7.0 adopts this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in `spring-core`. This should be completely transparent for applications.
 
-### Retry support in the spring-core module
+### Programmatic Bean Registration
+
+Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
+
+This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
+
+### `Optional` support with null-safe and Elvis operators in SpEL expressions
+
+The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
+
+### Resilience features: `core.retry`, `@Retryable`, `@ConcurrencyLimit`
 
 The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time.
-We have decided that it was time to trim unnecessary features, revisit some of its API and merge the resulting work into the "spring-core" module of Spring Framework.
-This new Retry support is located in the `org.springframework.core.retry` package, we will update the reference documentation soon.
+We have decided that it was time to trim unnecessary features, revisit some of its API and merge the resulting work into the spring-core module of Spring Framework. This new retry support is located in the `org.springframework.core.retry` package, we will update the reference documentation soon.
+
+Aligned with `core.retry`, there is also `@Retryable` annotation support in the spring-context module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttle support. Both of those can be conveniently through `@EnableResilientMethods`; check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation.
+
+Note that `@Retryable` automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities.
 
 ### API versioning
 
@@ -169,13 +190,8 @@ For more details, see the [reference documentation](https://docs.spring.io/sprin
 
 It is now possible to provide an `OutputStream` for the request body through an `StreamingHttpOutputMessage.Body` method parameter, and also to consume the response through an `InputStream` or `ResponseEntity<InputStream>` return value.
 
+### Introducing `JmsClient` and revisiting `JdbcClient`
 
-### Programmatic Bean Registration
+After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
 
-Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
-
-This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
-
-### `Optional` support with null-safe and Elvis operators in SpEL expressions
-
-The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
+`JmsClient` provides reusable operation handles which can be configured with custom QoS settings. With a similar design, `JdbcClient` conveniently provides statement-level settings such as fetch size, max rows, and query timeout now.
