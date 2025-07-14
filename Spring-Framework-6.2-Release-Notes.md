@@ -9,7 +9,7 @@ Spring Framework 6.2 raises its minimum requirements with the following librarie
 * HtmlUnit 4.2
 * Codecs and converters now officially support Protobuf 4.x, raising our baseline to Protobuf 3.29.
 
-We also recommend an upgrade to Jackson 2.18 while preserving runtime compatibility with Jackson 2.15+ for the time being.
+We also recommend an upgrade to Jackson 2.18/2.19 while preserving runtime compatibility with Jackson 2.15+ for the time being.
 
 ### Removed APIs
 
@@ -56,7 +56,7 @@ As of 6.2, the placeholder can also be escaped, e.g. `This is a \\${test}!` eval
 
 `PropertyAccessor` implementations that specify target types for which they should apply now properly take precedence over generic, fallback property accessors such as the `ReflectivePropertyAccessor`. Consequently, the order in which accessors are evaluated may change when upgrading to Spring Framework 6.2. If you notice unexpected behavior for property access in SpEL expressions, you may need to revise the `canRead()` and `canWrite()` implementations of the property accessors used in your application or register accessors in a different order.
 
-### HTTP clients
+### HTTP Clients
 
 The behavior of the  `RestClient` API has been changed to better align with other clients and to fix observability issues.
 Previously, writing the following would "fire and forget" an HTTP request and would leave observation scopes hanging:
