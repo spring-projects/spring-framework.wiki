@@ -199,3 +199,26 @@ After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `J
 
 As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
 
+### Easier message converters configuration with `HttpMessageConverters`
+
+Similar to the codecs configuration on the reactive side with `WebClient` and WebFlux server applications, we have introduced the new `HttpMessageConverters` class for an easier and centralized experience when it comes to classpath detection of HTTP message converters and their global setup.
+
+In practice, you will encounter them on new configuration methods. For example, [`WebMvcConfigurer#configureMessageConverters`](https://docs.spring.io/spring-framework/docs/7.0.0-SNAPSHOT/javadoc-api/org/springframework/web/servlet/config/annotation/WebMvcConfigurer.html#configureMessageConverters(org.springframework.http.converter.HttpMessageConverters.ServerBuilder)) will let you configure a custom JSON converter like this:
+
+```java
+@Configuration
+public class WebConfiguration implements WebMvcConfigurer {
+
+	@Override
+	public void configureMessageConverters(HttpMessageConverters.ServerBuilder builder) {
+		JsonMapper jsonMapper = JsonMapper.builder()
+				.findAndAddModules()
+				.enable(SerializationFeature.INDENT_OUTPUT)
+				.defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd"))
+				.build();
+		builder.jsonMessageConverter(new JacksonJsonHttpMessageConverter(jsonMapper));
+	}
+}
+```
+
+Similar methods exist for `RestClient` and RestTemplate.
