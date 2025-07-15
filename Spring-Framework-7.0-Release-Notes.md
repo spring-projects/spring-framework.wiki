@@ -152,10 +152,9 @@ The `java.util.Optional` type is now better supported in SpEL expressions. Not o
 
 ### Resilience features: `core.retry`, `@Retryable`, `@ConcurrencyLimit`
 
-The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time.
-We have decided that it was time to trim unnecessary features, revisit some of its API and merge the resulting work into the spring-core module of Spring Framework. This new foundational retry support is located in the `org.springframework.core.retry` package.
+The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time, and we decided that it was time to trim unnecessary features, revisit some of its APIs, and merge the resulting work into the `spring-core` module of Spring Framework. This new foundational retry support is located in the `org.springframework.core.retry` package.
 
-Aligned with `core.retry`, there is also `@Retryable` annotation support in the spring-context module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttle support. Both of those can be conveniently enabled through `@EnableResilientMethods`; check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation.
+Aligned with `core.retry`, there is also `@Retryable` annotation support in the `spring-context` module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttle support. Both of those can be conveniently enabled through `@EnableResilientMethods`; check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation.
 
 Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be processed through `core.retry` with a corresponding retry policy.
 
@@ -192,6 +191,6 @@ It is now possible to provide an `OutputStream` for the request body through an 
 
 ### Introducing `JmsClient` and revisiting `JdbcClient`
 
-After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values, throwing `MessagingException` in alignment with the spring-messaging module. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
+After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values, throwing `MessagingException` in alignment with the `spring-messaging` module. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
 
 `JmsClient` provides reusable operation handles which can be configured with custom QoS settings. With a similar design, `JdbcClient` conveniently provides statement-level settings such as fetch size, max rows, and query timeout now.
