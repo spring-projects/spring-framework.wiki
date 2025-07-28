@@ -3,26 +3,26 @@ _This document describes new features, noteworthy changes, and provides guidance
 # Supported Versions
 
 - 7.0.x will be the next major generation (November 2025).
-- 6.2.x is the upcoming feature branch (November 2024).
-- 6.1.x is the main production line as of November 2023.
-- 6.0.x was the start of a new framework generation in November 2022, with a JDK 17 and Jakarta EE 9 baseline. Open source support ended on August 31st, 2024; commercial support options remain available.
+- 6.2.x is the current production line (November 2024).
+- 6.1.x was the previous production line (November 2023). Open source support ended on June 30th, 2025; commercial support options remain available until June 30th, 2026.
+- 6.0.x was the start of a new framework generation in November 2022, with a JDK 17 and Jakarta EE 9 baseline. Open source support ended on August 31st, 2024.
 - 5.3.x was the final feature branch of the 5th generation, with long-term support provided on JDK 8, JDK 11, JDK 17, JDK 21 and the Java EE 8 level. Open source support ended on August 31st, 2024; commercial support options remain available.
 - _4.3.x reached its official EOL (end-of-life) on December 31st, 2020. No further maintenance and security patches are planned in that line._
 - _3.2.x reached its official EOL (end-of-life) on December 31st, 2016. No further maintenance and security patches are planned in that line._
 
-At this point, we recommend upgrading to the latest Spring Framework 6.1.x release from Maven Central when possible.
+At this point, we recommend upgrading to the latest Spring Framework 6.2.x release from Maven Central when possible.
 
 You'll find more [information on official support dates on spring.io](https://spring.io/projects/spring-framework#support).
 
 # JDK Version Range
 
 - Spring Framework 7.0.x: JDK 17-27 (expected)
-- Spring Framework 6.2.x: JDK 17-25 (expected)
+- Spring Framework 6.2.x: JDK 17-25
 - Spring Framework 6.1.x: JDK 17-23
 - Spring Framework 6.0.x: JDK 17-21
 - Spring Framework 5.3.x: JDK 8-21 (as of 5.3.26)
 
-We fully test and support Spring on Long-Term Support (LTS) releases of the JDK: currently JDK 8, JDK 11, JDK 17, and JDK 21. Additionally, there is support for intermediate releases such as JDK 18/19/20 on a best-effort basis, meaning that we accept bug reports and will try to address them as far as technically possible but won't provide any service level guarantees. We recommend JDK 17 and 21 for production use with Spring Framework 6.x as well as 5.3.x.
+We fully test and support Spring on Long-Term Support (LTS) releases of the JDK: currently JDK 17, JDK 21, as well as the upcoming JDK 25. Additionally, there is support for intermediate releases such as JDK 22/23/24 on a best-effort basis, meaning that we accept bug reports and will try to address them as far as technically possible but won't provide any service level guarantees. We recommend JDK 17 and 21 for production use with Spring Framework 6.x as well as 5.3.x.
 
 # Java/Jakarta EE Versions
 
