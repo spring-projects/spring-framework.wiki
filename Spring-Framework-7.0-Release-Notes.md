@@ -223,7 +223,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 Similar methods exist for `RestClient` and RestTemplate.
 
-## RestTestClient
+### RestTestClient
 
 This is a popular enhancement request coming from the community: providing a non-reactive variant for `WebTestClient`.
 Developers like the way `WebTestClient` can test live servers and mock setups, with a fluent API and nice assertions.
@@ -231,7 +231,7 @@ Developers like the way `WebTestClient` can test live servers and mock setups, w
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
 See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/resttestclient.html#page-title) for more.
 
-## `PathPattern` matching improved
+### `PathPattern` matching improved
 
 As of Spring Framework 7.0, the legacy `AntPathMatcher` variant for matching HTTP request mappings is being deprecated.
 We started this migration back in 5.0, introducing the `PathPattern` option, then making it the default.
