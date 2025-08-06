@@ -164,13 +164,23 @@ Aligned with `core.retry`, there is also `@Retryable` annotation support in the 
 
 Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be processed through `core.retry` with a corresponding retry policy.
 
+### Pausing of Test Application Contexts
+
+As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
+
+### Introducing `JmsClient` and revisiting `JdbcClient`
+
+After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values, throwing `MessagingException` in alignment with the `spring-messaging` module. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
+
+`JmsClient` provides reusable operation handles which can be configured with custom QoS settings. With a similar design, `JdbcClient` conveniently provides statement-level settings such as fetch size, max rows, and query timeout now.
+
 ### API versioning
 
 Spring MVC and WebFlux now provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account the API version of the request. You can configure how the API version is resolved, parsed, and validated, mark versions as deprecated in order to notify clients, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. On the testing side, there is support in `WebTestClient` as well as in MockMvc.
 
 For more details see the reference docs for [Spring MVC](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc-versioning.html) and [WebFlux](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webflux-versioning.html).
 
-### HTTP Interface Client Config
+### HTTP Interface Client configuration
 
 There is now dedicated support for HTTP interface client configuration that can significantly simplify the required configuration especially when you work with many HTTP interfaces and target hosts. This is done through `@ImportHttpServices` declarations that let applications focus on identifying HTTP Services by group, and customizing the client for each group, while the framework transparently creates a registry of client proxies, and declares each proxy as a bean. For example:
 
@@ -195,15 +205,14 @@ For more details, see the [reference documentation](https://docs.spring.io/sprin
 
 It is now possible to provide an `OutputStream` for the request body through an `StreamingHttpOutputMessage.Body` method parameter, and also to consume the response through an `InputStream` or `ResponseEntity<InputStream>` return value.
 
-### Introducing `JmsClient` and revisiting `JdbcClient`
+### `PathPattern` matching improved
 
-After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values, throwing `MessagingException` in alignment with the `spring-messaging` module. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
+As of Spring Framework 7.0, the legacy `AntPathMatcher` variant for matching HTTP request mappings is being deprecated.
+We started this migration back in 5.0, introducing the `PathPattern` option, then making it the default.
 
-`JmsClient` provides reusable operation handles which can be configured with custom QoS settings. With a similar design, `JdbcClient` conveniently provides statement-level settings such as fetch size, max rows, and query timeout now.
-
-### Pausing of Test Application Contexts
-
-As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
+Community members reached out and shared that there was one last missing feature that was preventing their upgrade:
+the ability to match many path segments at the beginning of the path (think, `"/**/pages/index.html"`).
+This is now supported, and we described more thoroughly [the allowed patterns in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc/mvc-controller/ann-requestmapping.html#mvc-ann-requestmapping-uri-templates).
 
 ### Easier message converters configuration with `HttpMessageConverters`
 
@@ -236,12 +245,3 @@ Developers like the way `WebTestClient` can test live servers and mock setups, w
 
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
 See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/resttestclient.html#page-title) for more.
-
-### `PathPattern` matching improved
-
-As of Spring Framework 7.0, the legacy `AntPathMatcher` variant for matching HTTP request mappings is being deprecated.
-We started this migration back in 5.0, introducing the `PathPattern` option, then making it the default.
-
-Community members reached out and shared that there was one last missing feature that was preventing their upgrade:
-the ability to match many path segments at the beginning of the path (think, `"/**/pages/index.html"`).
-This is now supported, and we described more thoroughly [the allowed patterns in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc/mvc-controller/ann-requestmapping.html#mvc-ann-requestmapping-uri-templates).
