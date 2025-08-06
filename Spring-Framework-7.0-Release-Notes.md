@@ -130,7 +130,7 @@ As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), 
 
 ## New and Noteworthy
 
-### Null Safety
+### Null safety
 
 The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
 
@@ -140,7 +140,7 @@ Spring Framework reads class bytecode to collect metadata about the application 
 
 Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/484) for reading and writing classes as Java bytecode. Spring Framework 7.0 adopts this feature for Java 24+ applications with a new `ClassFileMetadataReader` implementation in `spring-core`. This should be completely transparent for applications.
 
-### Programmatic Bean Registration
+### Programmatic bean registration
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
 
@@ -149,6 +149,10 @@ This major version introduces a new programmatic bean registration mechanism wit
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
 The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
+
+### Consistent proxy type defaulting and consistent opting out for specific beans
+
+As of 7.0, global proxy type defaulting to CGLIB - like in Spring Boot - is consistently applied to all proxy processors (including `@Async` and co). Opting out is possible for individual beans through the new `@Proxyable` annotation, for example through `@Proxyable(INTERFACES)` in case of a CGLIB target-class default or also through `@Proxyable(TARGET_CLASS)` in case of the regular default (JDK dynamic proxy with interfaces). As a bonus, even specific proxy interfaces can be suggested through `@Proxyable(interfaces=MyService.class)` which also overrides any context-wide default proxy type.
 
 ### Resilience features: `core.retry`, `@Retryable`, `@ConcurrencyLimit`
 
