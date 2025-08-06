@@ -52,7 +52,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 * JUnit 4 support in the Spring TestContext Framework is now deprecated in favor of the [SpringExtension](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension) for [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/#writing-tests). Deprecated classes include  the `SpringRunner`, `SpringClassRule`, `SpringMethodRule`, `AbstractJUnit4SpringContextTests`, `AbstractTransactionalJUnit4SpringContextTests`, and related support classes.
 * Jackson 2.x support has been deprecated in favor of Jackson 3.x, see [#33798](https://github.com/spring-projects/spring-framework/issues/33798)
 * The use of `PathMatcher` is Spring MVC is now deprecated, see [#34018](https://github.com/spring-projects/spring-framework/issues/34018).
-* The `HandlerMappingIntrospector` SPI (for alignment of Spring Security Spring MVC path matching( is deprecated, see [#34019](https://github.com/spring-projects/spring-framework/issues/34019) and [spring-security/16886](https://github.com/spring-projects/spring-security/issues/16886).
+* The `HandlerMappingIntrospector` SPI (for alignment of Spring Security versus Spring MVC path matching) is deprecated, see [#34019](https://github.com/spring-projects/spring-framework/issues/34019) and [spring-security/16886](https://github.com/spring-projects/spring-security/issues/16886).
 
 ### Null Safety
 
@@ -80,7 +80,7 @@ As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798)
 Support for the Jackson 2.x generation has been deprecated in Spring Framework, and our current plan is to disable its auto-detection in 7.1, and remove its support entirely in 7.2.
 
 Jackson 3.x uses a new `tools.jackson` package, which differs from the usual `com.fasterxml.jackson`.
-Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo`) remain in the `com.fasterxml.jackson` package for easier upgrade.
+Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo`) remain in the `com.fasterxml.jackson` package for easier upgrading.
 
 There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others as replacements.
 
