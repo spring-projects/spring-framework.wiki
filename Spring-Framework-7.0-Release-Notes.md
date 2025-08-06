@@ -152,7 +152,9 @@ The `java.util.Optional` type is now better supported in SpEL expressions. Not o
 
 ### Consistent proxy type defaulting and consistent opting out for specific beans
 
-As of 7.0, global proxy type defaulting to CGLIB - like in Spring Boot - is consistently applied to all proxy processors (including `@Async` and co). Opting out is possible for individual beans through the new `@Proxyable` annotation, for example through `@Proxyable(INTERFACES)` in case of a CGLIB target-class default or also through `@Proxyable(TARGET_CLASS)` in case of the regular default (JDK dynamic proxy with interfaces), declared at the level of a `@Bean` method or a scanned `@Component` class. As a bonus, bean-specific proxy interfaces can be suggested through `@Proxyable(interfaces=MyService.class)` which also overrides any context-wide default proxy type.
+As of 7.0, global proxy type defaulting to CGLIB - like in Spring Boot - is consistently applied to all proxy processors (including `@Async` and co). For custom purposes, a bean of type `ProxyConfig` can be declared under the name `AutoProxyUtils.DEFAULT_PROXY_CONFIG_BEAN_NAME`, containing default proxy settings for the current application context.
+
+Opting out is possible for individual beans through the new `@Proxyable` annotation, for example through `@Proxyable(INTERFACES)` in case of a CGLIB target-class default or also through `@Proxyable(TARGET_CLASS)` in case of the regular default (JDK dynamic proxy with interfaces), declared at the level of a `@Bean` method or a scanned `@Component` class. As a bonus, bean-specific proxy interfaces can be suggested through `@Proxyable(interfaces=MyService.class)` which also overrides any context-wide default proxy type.
 
 ### Resilience features: `core.retry`, `@Retryable`, `@ConcurrencyLimit`
 
