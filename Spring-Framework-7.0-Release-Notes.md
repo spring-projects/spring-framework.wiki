@@ -9,7 +9,7 @@ It introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as GraalV
 
 Specifically, this new generation raises its minimum requirements with the following providers and libraries:
 
-* Servlet 6.1 (Tomcat 11.0)
+* Servlet 6.1 (Tomcat 11.0, Jetty 12.1)
 * JPA 3.2 (Hibernate ORM 7.1)
 * Bean Validation 3.1 (Hibernate Validator 9.0)
 * GraalVM 24 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
