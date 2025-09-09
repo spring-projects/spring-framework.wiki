@@ -156,13 +156,13 @@ As of 7.0, global proxy type defaulting to CGLIB - like in Spring Boot - is cons
 
 Opting out is possible for individual beans through the new `@Proxyable` annotation, for example through `@Proxyable(INTERFACES)` in case of a CGLIB target-class default or also through `@Proxyable(TARGET_CLASS)` in case of the regular default (JDK dynamic proxy with interfaces), declared at the level of a `@Bean` method or a scanned `@Component` class. As a bonus, bean-specific proxy interfaces can be suggested through `@Proxyable(interfaces=MyService.class)` which also overrides any context-wide default proxy type.
 
-### Resilience features: `core.retry`, `@Retryable`, `@ConcurrencyLimit`
+### Resilience features: `RetryTemplate`, `@Retryable`, `@ConcurrencyLimit`
 
-The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time, and we decided that it was time to trim unnecessary features, revisit some of its APIs, and merge the resulting work into the `spring-core` module of Spring Framework. This new foundational retry support is located in the `org.springframework.core.retry` package.
+The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time, and we decided that it was time to trim unnecessary features, revisit some of its APIs, and merge the resulting work into the `spring-core` module of Spring Framework. This new foundational retry support is located in the `org.springframework.core.retry` package, which includes `RetryTemplate`, `RetryPolicy`, and supporting classes.
 
-Aligned with `core.retry`, there is also `@Retryable` annotation support in the `spring-context` module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttle support. Both of those can be conveniently enabled through `@EnableResilientMethods`; check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation.
+Aligned with `core.retry`, there is also `@Retryable` annotation support in the `spring-context` module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttling support. Both of those can be conveniently enabled through `@EnableResilientMethods` on a `@Configuration` class. Check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation.
 
-Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be processed through `core.retry` with a corresponding retry policy.
+Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be invoked via a `RetryTemplate` with a corresponding `RetryPolicy`.
 
 ### Pausing of Test Application Contexts
 
