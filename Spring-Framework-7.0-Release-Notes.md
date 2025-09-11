@@ -37,6 +37,12 @@ This includes:
 * `favorPathExtension`/`ignoreUnknownPathExtensions` and underlying `PathExtensionContentNegotiationStrategy` and `ServletPathExtensionContentNegotiationStrategy` for content negotiation, configurable through `ContentNegotiationManagerFactoryBean` and in the MVC Java config
 * `matchOptionalTrailingSeparator` in `PathPatternParser`
 
+#### Undertow support dropped
+
+The Undertow project does not currently support Servlet 6.1 - this is a baseline requirement for this Spring Framework generation. As a result, we dropped Undertow-specific classes around WebSocket and low-level HTTP support for WebFlux applications.
+
+Spring MVC applications can be deployed on any Servlet 6.1 compliant server, so Undertow users will leverage our standard Servlet support when Undertow will be compatible with this specification.
+
 #### Other removals
 
 Many other APIs and features were removed as part of [#33809](https://github.com/spring-projects/spring-framework/issues/33809), including:
@@ -53,6 +59,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 * Jackson 2.x support has been deprecated in favor of Jackson 3.x, see [#33798](https://github.com/spring-projects/spring-framework/issues/33798)
 * The use of `PathMatcher` is Spring MVC is now deprecated, see [#34018](https://github.com/spring-projects/spring-framework/issues/34018).
 * The `HandlerMappingIntrospector` SPI (for alignment of Spring Security versus Spring MVC path matching) is deprecated, see [#34019](https://github.com/spring-projects/spring-framework/issues/34019) and [spring-security/16886](https://github.com/spring-projects/spring-security/issues/16886).
+* We [updated our HttpStatus class](https://github.com/spring-projects/spring-framework/issues/32870) to better align with the latest RFC9110. This mostly materializes with new HTTP statuses and a few deprecations with immediate replacements.
 
 ### Null Safety
 
@@ -245,3 +252,7 @@ Developers like the way `WebTestClient` can test live servers and mock setups, w
 
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
 See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/resttestclient.html#page-title) for more.
+
+### Context Propagation for Kotlin Coroutines
+
+Kotlin developers shared that while context propagation for traces worked well for blocking and reactive applications, this information is not available during the execution of a Kotlin Coroutine. This new release introduces [a `PropagationContextElement`](https://docs.spring.io/spring-framework/reference/7.0/languages/kotlin/coroutines.html#coroutines.propagation) operator to help Kotlin users. For now, you will need to add this operator to your Kotlin functions, but we are exploring ways to make this an automatic feature where possible.
