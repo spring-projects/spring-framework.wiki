@@ -206,7 +206,7 @@ static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
 }
 ```
 
-For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-interface-group-config).
+For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-service-client-group-config).
 
 ### HTTP Interface Client support for `InputStream` and `OutputStream`
 
