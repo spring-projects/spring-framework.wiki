@@ -103,6 +103,11 @@ More details on the changes between Jackson 2 and 3:
 
 The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency. This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
 
+### Google Gson support in WebFlux
+
+We added new codecs for JSON (de)serialization in WebFlux, namely `GsonEncoder` and `GsonDecoder`.
+Because the `Gson` library itself does not support decoding JSON in a non-blocking fashion, the `GsonDecoder` does not support decoding to `Flux<*>` types. The encoder does support NDJSON for streaming when serializing to JSON.
+
 ### GraalVM Native applications
 
 Spring Framework 7.0 switches to the unified reachability metadata format, being adopted by the GraalVM community.
