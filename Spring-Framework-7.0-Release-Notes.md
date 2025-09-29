@@ -12,7 +12,7 @@ Specifically, this new generation raises its minimum requirements with the follo
 * Servlet 6.1 (Tomcat 11.0, Jetty 12.1)
 * JPA 3.2 (Hibernate ORM 7.1)
 * Bean Validation 3.1 (Hibernate Validator 9.0)
-* GraalVM 24 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
+* GraalVM 25 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
 * Netty 4.2, see [#34996](https://github.com/spring-projects/spring-framework/pull/34996)
 * Kotlin 2.2, see [#33629](https://github.com/spring-projects/spring-framework/issues/33629)
 * JSONassert 2.0, see [#33799](https://github.com/spring-projects/spring-framework/issues/33799)
