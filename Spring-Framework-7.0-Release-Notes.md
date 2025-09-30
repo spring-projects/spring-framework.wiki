@@ -55,6 +55,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 ### Deprecations
 
+* `RestTemplate` was previously declared as "feature complete". As of Spring Framework 7.0, we are officially deprecating this type in our reference documentation. We will `@Deprecated` it in Spring Framework 7.1. See ["the state of HTTP clients" blog post](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) for more details.
 * The `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely, but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
 * The Kotlin team has shared their intention to remove JSR 223 support in a future Kotlin 2.x release. As a result, the templating support for Kotlin scripts in Spring has been deprecated.
 * JUnit 4 support in the Spring TestContext Framework is now deprecated in favor of the [SpringExtension](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension) for [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/#writing-tests). Deprecated classes include  the `SpringRunner`, `SpringClassRule`, `SpringMethodRule`, `AbstractJUnit4SpringContextTests`, `AbstractTransactionalJUnit4SpringContextTests`, and related support classes.
