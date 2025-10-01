@@ -5,7 +5,7 @@ _This is a preview of the Spring Framework 7.0 release, scheduled for November 2
 ### Baseline upgrades
 
 Spring Framework 7.0 retains a JDK 17 baseline while at the same time recommending JDK 25 as the latest LTS release.
-It introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as GraalVM 24.
+It introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as GraalVM 25.
 
 Specifically, this new generation raises its minimum requirements with the following providers and libraries:
 
