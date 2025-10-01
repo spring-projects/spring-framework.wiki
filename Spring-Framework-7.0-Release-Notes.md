@@ -94,11 +94,7 @@ Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo
 
 There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others as replacements.
 
-More details on the changes between Jackson 2 and 3:
- - [Original overall planning doc](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-1)
- - [Default setting changes](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-2)
- - [Naming changes](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-6)
- - [All issues resolved for 3.0](https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0)
+More details on the changes between Jackson 2 and 3 [here](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md).
 
 ### kotlinx.serialization JSON support
 
