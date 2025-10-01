@@ -2,12 +2,12 @@ _This is a preview of the Spring Framework 7.0 release, scheduled for November 2
 
 ## Upgrading From Spring Framework 6.2
 
-### Baseline upgrades
+### Baseline Upgrades
 
 Spring Framework 7.0 retains a JDK 17 baseline while at the same time recommending JDK 25 as the latest LTS release.
-It introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as GraalVM 25.
+It also introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as GraalVM 25.
 
-Specifically, this new generation raises its minimum requirements with the following providers and libraries:
+Specifically, this new generation raises its minimum requirements for the following:
 
 * Servlet 6.1 (Tomcat 11.0, Jetty 12.1)
 * JPA 3.2 (Hibernate ORM 7.1)
@@ -15,6 +15,7 @@ Specifically, this new generation raises its minimum requirements with the follo
 * GraalVM 25 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
 * Netty 4.2, see [#34996](https://github.com/spring-projects/spring-framework/pull/34996)
 * Kotlin 2.2, see [#33629](https://github.com/spring-projects/spring-framework/issues/33629)
+* JUnit 6
 * JSONassert 2.0, see [#33799](https://github.com/spring-projects/spring-framework/issues/33799)
 
 ### Removed APIs
