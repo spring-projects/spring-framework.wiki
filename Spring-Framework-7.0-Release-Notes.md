@@ -85,6 +85,10 @@ JPA 3.2 introduces a new arrangement for dependency injection: An `EntityManager
 
 Spring Framework 7.0 also embraces Hibernate ORM 7.1 as a JPA provider, with the native Hibernate support formerly living in `org.springframework.orm.hibernate5` having migrated to the `orm.jpa.hibernate` package. Note that only the capabilities that make sense in addition to JPA itself are being continued: `LocalSessionFactoryBean/Builder`, `HibernateTransactionManager`, `SpringBeanContainer`, `SpringSessionContext`. This serves as an alternative to standard JPA bootstrapping and is also able to support `SessionFactory#getCurrentSession()` based data access code. Furthermore, `LocalSessionFactoryBean` also exposes transactional `Session` and `StatelessSession` proxy references for dependency injection, along the lines of the JPA 3.2 arrangement above.
 
+### JMS destination handling
+
+Along with the introduction of `JmsClient` (see below), we changed the default `DestinationResolver` to the new `SimpleDestinationResolver` which caches  `Session`-resolved `Queue` and `Topic` instances. This also applies to `JmsTemplate` and listener containers by default now. If you need to enforce fresh resolution on every call (even if this should not be necessary with common JMS brokers), please explicitly configure `DynamicDestinationResolver` instead.
+
 ### Jackson 3.x support
 
 As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x.
