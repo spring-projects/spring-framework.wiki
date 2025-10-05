@@ -91,19 +91,17 @@ Along with the introduction of `JmsClient` (see below), we changed the default `
 
 ### Jackson 3.x support
 
-As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x.
-Support for the Jackson 2.x generation has been deprecated in Spring Framework, and our current plan is to disable its auto-detection in 7.1, and remove its support entirely in 7.2.
+As of [#33798](https://github.com/spring-projects/spring-framework/issues/33798), we default to supporting Jackson 3.x in our entire stack, falling back to Jackson 2.x. Support for the Jackson 2.x generation has been deprecated in Spring Framework, and our current plan is to disable its auto-detection in 7.1 and remove its support entirely in 7.2.
 
-Jackson 3.x uses a new `tools.jackson` package, which differs from the usual `com.fasterxml.jackson`.
-Classes from the "jackson-annotation" artifact (like `@JsonView`, `@JsonTypeInfo`) remain in the `com.fasterxml.jackson` package for easier upgrading.
+Jackson 3.x uses a new `tools.jackson` package, which differs from the traditional `com.fasterxml.jackson` package. Classes from the "jackson-annotation" artifact (such as `@JsonView` and `@JsonTypeInfo`) remain in the `com.fasterxml.jackson` package for easier upgrading.
 
-There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`, we now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()` and others as replacements.
+There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`. We now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()`, and others as replacements.
 
-More details on the changes between Jackson 2 and 3 [here](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md).
+More details on the changes between Jackson 2 and 3 can be found [here](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md).
 
 ### kotlinx.serialization JSON support
 
-The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often transitive dependency. This caused issues where applications were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
+The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often a transitive dependency. This has caused issues for applications that were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
 
 ### Google Gson support in WebFlux
 
@@ -113,11 +111,11 @@ Because the `Gson` library itself does not support decoding JSON in a non-blocki
 ### GraalVM Native applications
 
 Spring Framework 7.0 switches to the unified reachability metadata format, being adopted by the GraalVM community.
-Applications contributing `RuntimeHints` should apply the following changes:
+Applications contributing `RuntimeHints` should apply the following changes.
 
-The resource hints syntax has changed from a `java.util.regex.Pattern` format to a ["glob pattern" format](https://www.graalvm.org/jdk23/reference-manual/native-image/metadata/#resource-metadata-in-json). In practice, applications might need to change their resource hints registrations if they were using wildcards. Previously, `"/files/*.ext"` matched both `"/files/a.ext"` and `"/files/folder/b.txt"`. The new behavior matches only the former. To match both, you will need to use `"/files/**/*.ext"` instead. Registration of "excludes" has been removed completely.
+The resource hints syntax has changed from a `java.util.regex.Pattern` format to a ["glob pattern" format](https://www.graalvm.org/jdk23/reference-manual/native-image/metadata/#resource-metadata-in-json). In practice, applications might need to change their resource hint registrations if they were using wildcards. Previously, `"/files/*.ext"` matched both `"/files/a.ext"` and `"/files/folder/b.txt"`. The new behavior matches only the former. To match both, you will need to use `"/files/**/*.ext"` instead. Registration of "excludes" has been removed completely.
 
-Registering a reflection hint for a type now implies methods, constructors and fields introspection. As a result, `ExecutableMode.INTROSPECT`, and all `MemberCategory` values except `MemberCategory.INVOKE_*` have been deprecated. They have no replacement, as registering a type hint is enough.
+Registering a reflection hint for a type now implies methods, constructors, and fields introspection. As a result, `ExecutableMode.INTROSPECT` and all `MemberCategory` values except `MemberCategory.INVOKE_*` have been deprecated. They have no replacement, as registering a type hint is enough.
 
 In practice, it is enough to replace this:
 
@@ -133,9 +131,9 @@ hints.reflection().registerType(MyType.class);
 
 As for `MemberCategory.PUBLIC_FIELDS` and `MemberCategory.DECLARED_FIELDS`, those constants were replaced by `INVOKE_PUBLIC_FIELDS` and `INVOKE_DECLARED_FIELDS` to make their original intent clearer and to align with the rest of the API. Note, if you were using those values for reflection only, you can safely remove those hints in favor of a simple type hint.
 
-More details on the related changes in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
+More details on the related changes can be found in [#33847](https://github.com/spring-projects/spring-framework/issues/33847).
 
-### CORS Pre-flight requests behavior change
+### CORS Pre-Flight requests behavior change
 
 As of [#31839](https://github.com/spring-projects/spring-framework/issues/31839), CORS Pre-Flight requests are not rejected anymore when the CORS configuration is empty.
 
