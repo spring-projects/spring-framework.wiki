@@ -20,7 +20,7 @@ Specifically, this new generation raises its minimum requirements for the follow
 
 ### Removed APIs
 
-#### Spring JCL has been retired
+#### Spring JCL has been removed
 
 The `spring-jcl` module has been removed in favor of [Apache Commons Logging](https://github.com/apache/commons-logging) 1.3.0. This change should be transparent for most applications, as `spring-jcl` was a transitive dependency and the logging API calls should not change. See [#32459](https://github.com/spring-projects/spring-framework/issues/32459) for more details.
 
@@ -28,7 +28,7 @@ The `spring-jcl` module has been removed in favor of [Apache Commons Logging](ht
 
 Annotations in the `javax.annotation` and `javax.inject` packages are no longer supported. This includes annotations such as `@javax.annotation.Resource`,`@javax.annotation.PostConstruct`, `@javax.inject.Inject`, etc. If your application still uses annotations from those packages, you will need to migrate to their equivalents in the `jakarta.annotation` and `jakarta.inject` packages.
 
-#### Path mapping options
+#### Deprecated path mapping options removed
 
 Several path mapping options have been marked for removal since 6.0. They are now removed completely.
 This includes:
@@ -38,11 +38,11 @@ This includes:
 * `favorPathExtension`/`ignoreUnknownPathExtensions` and underlying `PathExtensionContentNegotiationStrategy` and `ServletPathExtensionContentNegotiationStrategy` for content negotiation, configurable through `ContentNegotiationManagerFactoryBean` and in the MVC Java config
 * `matchOptionalTrailingSeparator` in `PathPatternParser`
 
-#### Undertow support dropped
+#### Undertow support removed
 
-The Undertow project does not currently support Servlet 6.1 - this is a baseline requirement for this Spring Framework generation. As a result, we dropped Undertow-specific classes around WebSocket and low-level HTTP support for WebFlux applications.
+The Undertow project currently does not support Servlet 6.1, which is a baseline requirement for this Spring Framework generation. As a result, we have dropped Undertow-specific classes for WebSocket support and low-level HTTP support for WebFlux applications.
 
-Spring MVC applications can be deployed on any Servlet 6.1 compliant server, so Undertow users will leverage our standard Servlet support when Undertow will be compatible with this specification.
+Since Spring MVC applications can be deployed on any Servlet 6.1 compliant server, Undertow users can leverage our standard Servlet support until a version of Undertow has been released which is compatible with this specification.
 
 #### Other removals
 
@@ -52,7 +52,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 * WebJars support with `org.webjars:webjars-locator-core` in favor of `org.webjars:webjars-locator-lite`
 * OkHttp3 support
 
-`RequestContext#jstPresent` protected static field has been renamed to `JSTL_PRESENT` as part of [#35525](https://github.com/spring-projects/spring-framework/issues/35525).
+The `RequestContext#jstPresent` protected static field has been renamed to `JSTL_PRESENT` as part of [#35525](https://github.com/spring-projects/spring-framework/issues/35525).
 
 ### Deprecations
 
