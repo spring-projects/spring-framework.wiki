@@ -60,9 +60,9 @@ The `RequestContext#jstPresent` protected static field has been renamed to `JSTL
 * The `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely, but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
 * The Kotlin team has shared their intention to remove JSR 223 support in a future Kotlin 2.x release. As a result, the templating support for Kotlin scripts in Spring has been deprecated.
 * JUnit 4 support in the Spring TestContext Framework is now deprecated in favor of the [SpringExtension](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension) for [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/#writing-tests). Deprecated classes include  the `SpringRunner`, `SpringClassRule`, `SpringMethodRule`, `AbstractJUnit4SpringContextTests`, `AbstractTransactionalJUnit4SpringContextTests`, and related support classes.
-* Jackson 2.x support has been deprecated in favor of Jackson 3.x, see [#33798](https://github.com/spring-projects/spring-framework/issues/33798)
-* The use of `PathMatcher` is Spring MVC is now deprecated, see [#34018](https://github.com/spring-projects/spring-framework/issues/34018).
-* The `HandlerMappingIntrospector` SPI (for alignment of Spring Security versus Spring MVC path matching) is deprecated, see [#34019](https://github.com/spring-projects/spring-framework/issues/34019) and [spring-security/16886](https://github.com/spring-projects/spring-security/issues/16886).
+* Jackson 2.x support has been deprecated in favor of Jackson 3.x (see [#33798](https://github.com/spring-projects/spring-framework/issues/33798)).
+* The use of `PathMatcher` in Spring MVC is now deprecated (see [#34018](https://github.com/spring-projects/spring-framework/issues/34018)).
+* The `HandlerMappingIntrospector` SPI (for alignment of Spring Security and Spring MVC path matching) is deprecated (see [#34019](https://github.com/spring-projects/spring-framework/issues/34019) and [spring-security/16886](https://github.com/spring-projects/spring-security/issues/16886)).
 * We [updated our HttpStatus class](https://github.com/spring-projects/spring-framework/issues/32870) to better align with the latest RFC9110. This mostly materializes with new HTTP statuses and a few deprecations with immediate replacements.
 
 ### Null Safety
