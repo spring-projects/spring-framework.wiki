@@ -178,10 +178,6 @@ Aligned with `core.retry`, there is also `@Retryable` annotation support in the 
 
 Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be invoked via a `RetryTemplate` with a corresponding `RetryPolicy`.
 
-### Pausing of Test Application Contexts
-
-As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
-
 ### Introducing `JmsClient` and revisiting `JdbcClient`
 
 After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `JmsClient` now: with common send and receive operations against a JMS destination, dealing with Spring's common `Message` or with payload values, throwing `MessagingException` in alignment with the `spring-messaging` module. This is effectively an alternative to `JmsMessagingTemplate`, also delegating to Spring's `JmsTemplate` for performing actual operations.
@@ -252,6 +248,10 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 Similar methods exist for `RestClient` and RestTemplate.
 
+### Pausing of Test Application Contexts
+
+As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
+
 ### RestTestClient
 
 This is a popular enhancement request coming from the community: providing a non-reactive variant for `WebTestClient`.
@@ -259,6 +259,10 @@ Developers like the way `WebTestClient` can test live servers and mock setups, w
 
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
 See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/resttestclient.html#page-title) for more.
+
+### Bean Overrides for non-singleton Beans
+
+Bean Overrides such as `@MockitoBean`, `@MockitoSpyBean` and `@TestBean can now be applied to non-singleton beans such as `prototype` or custom scoped beans.
 
 ### Context Propagation for Kotlin Coroutines
 
