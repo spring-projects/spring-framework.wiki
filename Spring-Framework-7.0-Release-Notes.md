@@ -262,7 +262,7 @@ See the new [`RestTestClient` documentation section](https://docs.spring.io/spri
 
 ### Bean Overrides for non-singleton Beans
 
-Bean Overrides such as `@MockitoBean`, `@MockitoSpyBean` and `@TestBean can now be applied to non-singleton beans such as `prototype` or custom scoped beans.
+Bean Overrides such as `@MockitoBean`, `@MockitoSpyBean` and `@TestBean` can now be applied to non-singleton beans such as `prototype` or custom scoped beans.
 
 ### Context Propagation for Kotlin Coroutines
 
