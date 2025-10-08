@@ -21,7 +21,7 @@ There is no single "spring-all" artifact that includes all modules.
 
 The Spring Framework publishes GA (general availability) versions to [Maven Central](https://central.sonatype.com/) which is automatically searched when using Maven or Gradle, so just add the desired dependencies to your project's build script.
 
-The following demonstrate how to add a dependency on version `6.2.7` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
+The following demonstrate how to add a dependency on version `6.2.11` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
 
 ### Maven
 
@@ -29,14 +29,14 @@ The following demonstrate how to add a dependency on version `6.2.7` of the `spr
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>6.2.7</version>
+    <version>6.2.11</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'org.springframework:spring-context:6.2.7'
+implementation 'org.springframework:spring-context:6.2.11'
 ```
 
 ## Spring Repositories
@@ -75,7 +75,7 @@ repositories {
 
 ### Snapshot Dependency Configuration
 
-The following demonstrate how to add a dependency on version `6.2.8-SNAPSHOT` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
+The following demonstrate how to add a dependency on version `7.0.0-SNAPSHOT` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
 
 #### Maven
 
@@ -83,7 +83,7 @@ The following demonstrate how to add a dependency on version `6.2.8-SNAPSHOT` of
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>6.2.8-SNAPSHOT</version>
+    <version>7.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -91,7 +91,7 @@ The following demonstrate how to add a dependency on version `6.2.8-SNAPSHOT` of
 
 ```groovy
 dependencies {
-    implementation 'org.springframework:spring-context:6.2.8-SNAPSHOT'
+    implementation 'org.springframework:spring-context:7.0.0-SNAPSHOT'
 }
 ```
 
@@ -127,7 +127,7 @@ repositories {
 
 ### Milestone and Release Candidate Dependency Configuration
 
-The following demonstrate how to add a dependency on milestone version `7.0.0-M6` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
+The following demonstrate how to add a dependency on milestone version `7.0.0-M9` of the `spring-context` artifact. Similar configuration can be applied for any of the other Spring Framework artifacts listed above.
 
 Note that release candidate versions such as `7.0.0-RC1` can be configured in the same manner.
 
@@ -137,7 +137,7 @@ Note that release candidate versions such as `7.0.0-RC1` can be configured in th
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>7.0.0-M6</version>
+    <version>7.0.0-M9</version>
 </dependency>
 ```
 
@@ -145,7 +145,7 @@ Note that release candidate versions such as `7.0.0-RC1` can be configured in th
 
 ```groovy
 dependencies {
-    implementation 'org.springframework:spring-context:7.0.0-M6'
+    implementation 'org.springframework:spring-context:7.0.0-M9'
 }
 ```
 
@@ -155,18 +155,18 @@ If you need to override the version of a dependency used in your Spring Boot app
 
 For details on how to change a dependency version using Spring Boot's build plugins, see the official documenation for the [Maven](https://docs.spring.io/spring-boot/maven-plugin/using.html#using.parent-pom) and [Gradle](https://docs.spring.io/spring-boot/gradle-plugin/managing-dependencies.html) build plugins.
 
-The following demonstrate how to configure Spring Boot's build plugins to use version `6.2.7` for all Spring Framework artifacts used in the project. If you have configured support for snapshot, milestone, or release candidate repositories (as explained above), you can substitute `6.2.7` with `6.2.8-SNAPSHOT`, `7.0.0-M6`, `7.0.0-RC1`, and so forth.
+The following demonstrate how to configure Spring Boot's build plugins to use version `6.2.11` for all Spring Framework artifacts used in the project. If you have configured support for snapshot, milestone, or release candidate repositories (as explained above), you can substitute `6.2.11` with `7.0.0-SNAPSHOT`, `7.0.0-M9`, `7.0.0-RC1`, and so forth.
 
 #### Maven
 
 ```xml
 <properties>
-    <spring-framework.version>6.2.7</spring-framework.version>
+    <spring-framework.version>6.2.11</spring-framework.version>
 </properties>
 ```
 
 #### Gradle
 
 ```groovy
-ext['spring-framework.version'] = '6.2.7'
+ext['spring-framework.version'] = '6.2.11'
 ```
