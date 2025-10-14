@@ -10,7 +10,7 @@ It also introduces a Jakarta EE 11 baseline and embraces Kotlin 2.2 as well as G
 Specifically, this new generation raises its minimum requirements for the following:
 
 * Servlet 6.1 (Tomcat 11.0, Jetty 12.1)
-* JPA 3.2 (Hibernate ORM 7.1)
+* JPA 3.2 (Hibernate ORM 7.2)
 * Bean Validation 3.1 (Hibernate Validator 9.0)
 * GraalVM 25 with the [new "exact reachability metadata" format](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
 * Netty 4.2 (see [#34996](https://github.com/spring-projects/spring-framework/pull/34996))
@@ -84,6 +84,10 @@ We also took this opportunity to update our HTTP mock support with `MockHttpServ
 JPA 3.2 introduces a new arrangement for dependency injection: An `EntityManagerFactory` as well as its shared `EntityManager` reference can be generally injected via `@Inject`/`@Autowired` now, including qualifier support for selecting a specific persistence unit. In a typical Spring setup, such a default or qualified `EntityManager` reference is provided by `LocalContainerEntityManagerFactoryBean` itself; there is no need for a separate `SharedEntityManagerBean` definition anymore.
 
 Spring Framework 7.0 also embraces Hibernate ORM 7.1 as a JPA provider, with the native Hibernate support formerly living in `org.springframework.orm.hibernate5` having migrated to the `orm.jpa.hibernate` package. Note that only the capabilities that make sense in addition to JPA itself are being continued: `LocalSessionFactoryBean/Builder`, `HibernateTransactionManager`, `SpringBeanContainer`, `SpringSessionContext`. This serves as an alternative to standard JPA bootstrapping and is also able to support `SessionFactory#getCurrentSession()` based data access code. Furthermore, `LocalSessionFactoryBean` also exposes transactional `Session` and `StatelessSession` proxy references for dependency injection, along the lines of the JPA 3.2 arrangement above.
+
+### PersistenceUnitInfo management
+
+For a warning-free experience with JPA 3.2 and forward compatibility with JPA 4.0, Spring's `MutablePersistenceUnitInfo` is decoupled from the standard `PersistenceUnitInfo` interface itself now. `MutablePersistenceUnitInfo` was originally designed as the argument type for `PersistenceUnitPostProcessor` and now exclusively serves that purpose; it cannot be assigned to `jakarta.persistence.spi.PersistenceUnitInfo` since it does not implement that interface directly anymore. For any custom bootstrapping purposes, use the newly public `SpringPersistenceUnitInfo` class instead, adapting it to `jakarta.persistence.spi.PersistenceUnitInfo` through `SpringPersistenceUnitInfo#asStandardPersistenceUnitInfo()` (which automatically adapts to the JPA 3.2/4.0 API as encountered at runtime).
 
 ### JMS destination handling
 
