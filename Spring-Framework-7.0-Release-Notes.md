@@ -16,7 +16,6 @@ Specifically, this new generation raises its minimum requirements for the follow
 * Netty 4.2 (see [#34996](https://github.com/spring-projects/spring-framework/pull/34996))
 * Kotlin 2.2 (see [#33629](https://github.com/spring-projects/spring-framework/issues/33629))
 * JUnit 6
-* JSONassert 2.0 (see [#33799](https://github.com/spring-projects/spring-framework/issues/33799))
 
 ### Removed APIs
 
