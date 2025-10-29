@@ -10,6 +10,8 @@ RPC-style remoting that has been officially and/or effectively deprecated for se
 
 Dedicated EJB access has also been removed as part of this effort. If you need to lookup an EJB, use JNDI directly via `JndiObjectFactoryBean` or `<jee:jndi-lookup>`.
 
+Joda-Time support in `org.springframework.format.datetime` has been removed. Please migrate to the `java.time` types.
+
 The `org.springframework.cache.ehcache` package has been removed as it was providing support for Ehcache 2.x - with this version, `net.sf.ehcache` is using Java EE APIs and [is about to be End Of Life'd](https://github.com/ehcache/ehcache2). Ehcache 3 is the direct replacement. You should revisit your dependency management to use `org.ehcache:ehcache` (with the `jakarta` classifier) instead and look [into the official migration guide or reach out to the ehcache community for assistance](https://www.ehcache.org/documentation/3.10/migration-guide.html). We did not replace `org.springframework.cache.ehcache` with an updated version, as using Ehcache through the JCache API or its new native API is preferred.
 
 ### Core Container
