@@ -53,6 +53,16 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 The `RequestContext#jstPresent` protected static field has been renamed to `JSTL_PRESENT` as part of [#35525](https://github.com/spring-projects/spring-framework/issues/35525).
 
+### Breaking Changes
+
+#### `SpringExtension` extension context scope
+
+The `SpringExtension`, which integrates the Spring TestContext Framework into JUnit Jupiter, now uses a test-method scoped `ExtensionContext` (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). Although this change allows for consistent dependency injection semantics within `@Nested` test class hierarchies, it may constitute a breaking change for custom `TestExecutionListener` implementations.
+
+If you discover that Spring-related integration tests in `@Nested` test class hierarchies start to fail after an upgrade to Spring Framework 7.0, you may need to annotate the top-level class in such hierarchies with `@SpringExtensionConfig(useTestClassScopedExtensionContext = true)`.
+
+If you have developed a custom `TestExecutionListener` that overrides `prepareTestInstance(TestContext)` and that listener no longer works correctly with Spring Framework 7.0, you might need to modify the listener's implementation to look up the _current_ test class via `testContext.getTestInstance().getClass()` instead of `testContext.getTestClass()`. See the updated [Javadoc](https://docs.spring.io/spring-framework/docs/7.0.0-SNAPSHOT/javadoc-api/org/springframework/test/context/TestExecutionListener.html#prepareTestInstance(org.springframework.test.context.TestContext)) for details.
+
 ### Deprecations
 
 * `RestTemplate` was previously declared as "feature complete". As of Spring Framework 7.0, we have deprecated this type in our reference documentation, and we will mark it as officially `@Deprecated` in Spring Framework 7.1. See ["the state of HTTP clients" blog post](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) for more details.
