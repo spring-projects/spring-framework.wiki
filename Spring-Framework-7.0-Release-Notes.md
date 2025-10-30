@@ -75,6 +75,8 @@ If you have developed a custom `TestExecutionListener` that overrides `prepareTe
 * We [updated our HttpStatus class](https://github.com/spring-projects/spring-framework/issues/32870) to better align with the latest RFC9110. This mostly materializes with new HTTP statuses and a few deprecations with immediate replacements.
 * The `org.springframework.web.servlet.view.document` and `org.springframework.web.servlet.view.feed` and all their types have been deprecated. The `*View` classes for XLS, RSS and PDF support will be removed in a future version. Instead, such types should be shipped independently from Spring Framework in libraries: this will provide broader and more flexible support. As an alternative, applications
 can use such libraries directly and perform the rendering phase in web handlers.
+* The `<lang:*` XML configuration namespace is now deprecated, see [#35719](https://github.com/spring-projects/spring-framework/issues/35719) for more details.
+* The BeanShell scripting support is now deprecated since it is not actively maintained anymore.
 
 ### Null Safety
 
