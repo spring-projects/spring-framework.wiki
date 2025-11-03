@@ -53,6 +53,8 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 The `RequestContext#jstPresent` protected static field has been renamed to `JSTL_PRESENT` as part of [#35525](https://github.com/spring-projects/spring-framework/issues/35525).
 
+The `HttpComponentsClientHttpRequestFactory#setConnectTimeout` methods have been removed as part of [#35748](https://github.com/spring-projects/spring-framework/issues/35748).
+
 ### Breaking Changes
 
 #### `SpringExtension` extension context scope
