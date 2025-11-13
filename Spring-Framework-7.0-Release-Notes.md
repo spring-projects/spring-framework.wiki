@@ -82,7 +82,7 @@ can use such libraries directly and perform the rendering phase in web handlers.
 
 ### Null Safety
 
-Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details on how to migrate in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html#null-safety-migrating).
+Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/core/null-safety.html) and in the blog post [Null-safe applications with Spring Boot 4](https://spring.io/blog/2025/11/12/null-safe-applications-with-spring-boot-4).
 
 ### HttpHeaders changes
 
@@ -118,7 +118,7 @@ Jackson 3.x uses a new `tools.jackson` package, which differs from the tradition
 
 There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`. We now recommend using Jackson's `JsonMapper.builder()`, `CBORMapper.builder()`, and others as replacements.
 
-More details on the changes between Jackson 2 and 3 can be found [here](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md).
+The blog post [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring) provides more details on the changes, the migration path and the impact portfolio wide.
 
 ### kotlinx.serialization JSON support
 
