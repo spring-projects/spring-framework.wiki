@@ -63,7 +63,7 @@ The `SpringExtension`, which integrates the Spring TestContext Framework into JU
 
 If you discover that Spring-related integration tests in `@Nested` test class hierarchies start to fail after an upgrade to Spring Framework 7.0, you may need to annotate the top-level class in such hierarchies with `@SpringExtensionConfig(useTestClassScopedExtensionContext = true)`.
 
-If you have developed a custom `TestExecutionListener` that overrides `prepareTestInstance(TestContext)` and that listener no longer works correctly with Spring Framework 7.0, you might need to modify the listener's implementation to look up the _current_ test class via `testContext.getTestInstance().getClass()` instead of `testContext.getTestClass()`. See the updated [Javadoc](https://docs.spring.io/spring-framework/docs/7.0.0-SNAPSHOT/javadoc-api/org/springframework/test/context/TestExecutionListener.html#prepareTestInstance(org.springframework.test.context.TestContext)) for details.
+If you have developed a custom `TestExecutionListener` that overrides `prepareTestInstance(TestContext)` and that listener no longer works correctly with Spring Framework 7.0, you might need to modify the listener's implementation to look up the _current_ test class via `testContext.getTestInstance().getClass()` instead of `testContext.getTestClass()`. See the updated [Javadoc](https://docs.spring.io/spring-framework/docs/7.0.0/javadoc-api/org/springframework/test/context/TestExecutionListener.html#prepareTestInstance(org.springframework.test.context.TestContext)) for details.
 
 ### Deprecations
 
@@ -168,7 +168,7 @@ As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), 
 
 ### Null safety
 
-The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
+The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0/core/null-safety.html).
 
 ### Class-File API usage for Java 24+ apps
 
@@ -184,7 +184,7 @@ This major version introduces a new programmatic bean registration mechanism wit
 
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
-The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
+The `java.util.Optional` type is now better supported in SpEL expressions. Not only can you now call [null-safe operations on `Optional` types](https://docs.spring.io/spring-framework/reference/7.0/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-optional) with transparent unwrapping, but you can also use [the Elvis operator](https://docs.spring.io/spring-framework/reference/7.0/core/expressions/language-ref/operator-elvis.html) to automatically unwrap an `Optional`.
 
 ### Consistent proxy type defaulting and consistent opting out for specific beans
 
@@ -196,7 +196,7 @@ Opting out is possible for individual beans through the new `@Proxyable` annotat
 
 The Spring team has been working on the [Spring Retry project](https://github.com/spring-projects/spring-retry) for a very long time, and we decided that it was time to trim unnecessary features, revisit some of its APIs, and merge the resulting work into the `spring-core` module of Spring Framework. This new foundational retry support is located in the `org.springframework.core.retry` package, which includes `RetryTemplate`, `RetryPolicy`, and supporting classes.
 
-Aligned with `core.retry`, there is also `@Retryable` annotation support in the `spring-context` module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttling support. Both of those can be conveniently enabled through `@EnableResilientMethods` on a `@Configuration` class. Check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0-SNAPSHOT/core/resilience.html) in the reference documentation as well as the related [blog post](https://spring.io/blog/2025/09/09/core-spring-resilience-features).
+Aligned with `core.retry`, there is also `@Retryable` annotation support in the `spring-context` module, accompanied by a `@ConcurrencyLimit` annotation based on Spring's concurrency throttling support. Both of those can be conveniently enabled through `@EnableResilientMethods` on a `@Configuration` class. Check out the new [resilience chapter](https://docs.spring.io/spring/reference/7.0/core/resilience.html) in the reference documentation as well as the related [blog post](https://spring.io/blog/2025/09/09/core-spring-resilience-features).
 
 Note that `@Retryable` (including its customization through annotation attributes) automatically adapts to reactive methods with a reactive return type, decorating the pipeline with Reactor’s retry capabilities. Regular imperative methods will be invoked via a `RetryTemplate` with a corresponding `RetryPolicy`.
 
@@ -216,7 +216,7 @@ After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `J
 
 Spring MVC and WebFlux now provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account the API version of the request. You can configure how the API version is resolved, parsed, and validated, mark versions as deprecated in order to notify clients, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. On the testing side, there is support in `WebTestClient` as well as in MockMvc.
 
-For more details see the reference docs for [Spring MVC](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc-versioning.html) and [WebFlux](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webflux-versioning.html), and the blog post [API Versioning in Spring](https://spring.io/blog/2025/09/16/api-versioning-in-spring).
+For more details see the reference docs for [Spring MVC](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc-versioning.html) and [WebFlux](https://docs.spring.io/spring-framework/reference/7.0/web/webflux-versioning.html), and the blog post [API Versioning in Spring](https://spring.io/blog/2025/09/16/api-versioning-in-spring).
 
 ### HTTP Interface Client configuration
 
@@ -237,7 +237,7 @@ static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
 }
 ```
 
-For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/integration/rest-clients.html#rest-http-service-client-group-config), and the blog post [HTTP Service Client Enhancements](https://spring.io/blog/2025/09/23/http-service-client-enhancements).
+For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0/integration/rest-clients.html#rest-http-service-client-group-config), and the blog post [HTTP Service Client Enhancements](https://spring.io/blog/2025/09/23/http-service-client-enhancements).
 
 ### HTTP Interface Client support for `InputStream` and `OutputStream`
 
@@ -250,13 +250,13 @@ We started this migration back in 5.0, introducing the `PathPattern` option, the
 
 Community members reached out and shared that there was one last missing feature that was preventing their upgrade:
 the ability to match many path segments at the beginning of the path (think, `"/**/pages/index.html"`).
-This is now supported, and we described more thoroughly [the allowed patterns in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/web/webmvc/mvc-controller/ann-requestmapping.html#mvc-ann-requestmapping-uri-templates).
+This is now supported, and we described more thoroughly [the allowed patterns in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-requestmapping.html#mvc-ann-requestmapping-uri-templates).
 
 ### Easier message converters configuration with `HttpMessageConverters`
 
 Similar to the codecs configuration on the reactive side with `WebClient` and WebFlux server applications, we have introduced the new `HttpMessageConverters` class for an easier and centralized experience when it comes to classpath detection of HTTP message converters and their global setup.
 
-In practice, you will encounter them on new configuration methods. For example, [`WebMvcConfigurer#configureMessageConverters`](https://docs.spring.io/spring-framework/docs/7.0.0-SNAPSHOT/javadoc-api/org/springframework/web/servlet/config/annotation/WebMvcConfigurer.html#configureMessageConverters(org.springframework.http.converter.HttpMessageConverters.ServerBuilder)) will let you configure a custom JSON converter like this:
+In practice, you will encounter them on new configuration methods. For example, [`WebMvcConfigurer#configureMessageConverters`](https://docs.spring.io/spring-framework/docs/7.0.0/javadoc-api/org/springframework/web/servlet/config/annotation/WebMvcConfigurer.html#configureMessageConverters(org.springframework.http.converter.HttpMessageConverters.ServerBuilder)) will let you configure a custom JSON converter like this:
 
 ```java
 @Configuration
@@ -278,7 +278,7 @@ Similar methods exist for `RestClient` and RestTemplate.
 
 ### Pausing of Test Application Contexts
 
-As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/caching.html).
+As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0/testing/testcontext-framework/ctx-management/caching.html).
 
 ### Improved Dependency Injection in `@Nested` Test Class Hierarchies
 
@@ -290,7 +290,7 @@ This is a popular enhancement request coming from the community: providing a non
 Developers like the way `WebTestClient` can test live servers and mock setups, with a fluent API and nice assertions.
 
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
-See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/resttestclient.html#page-title) for more.
+See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0/testing/resttestclient.html#page-title) for more.
 
 ### Bean Overrides for non-singleton Beans
 
