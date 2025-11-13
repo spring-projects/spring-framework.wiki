@@ -120,9 +120,10 @@ There is no Jackson 3.x equivalent for `Jackson2ObjectMapperBuilder`. We now rec
 
 The blog post [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring) provides more details on the changes, the migration path and the impact portfolio wide.
 
-### kotlinx.serialization JSON support
+### kotlinx.serialization support
 
-The `org.jetbrains.kotlinx:kotlinx-serialization-json` dependency is quite popular in the Kotlin ecosystem and is often a transitive dependency. This has caused issues for applications that were using this library for reading/writing JSON instead of Jackson; there is no easy workaround. As of this Spring Framework 7.0, the Kotlinx Serialization JSON codecs and converters will only be auto-detected and configured if the library is on the classpath and Jackson is not present.
+Over the years, the combined usage of Kotlin Serialization alongside another general purpose JSON library (typically Jackson) has triggered the creation of a lot of bug reports in Spring Framework. In order to prevent those side effects, [#35761](https://github.com/spring-projects/spring-framework/issues/35761) changes the default behavior of Kotlin Serialization converters/codecs to perform
+an additional check invoking [`KotlinDetector#hasSerializableAnnotation`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/KotlinDetector.html#hasSerializableAnnotation(org.springframework.core.ResolvableType)) to decide if the related type should be processed or not. New constructors allowing to specify a custom predicate are also introduced.
 
 ### Google Gson support in WebFlux
 
@@ -179,7 +180,7 @@ Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
 
-This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/beans/java/programmatic-bean-registration.html#page-title).
+This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/core/beans/java/programmatic-bean-registration.html).
 
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
