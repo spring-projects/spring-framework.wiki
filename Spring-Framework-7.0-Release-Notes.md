@@ -55,6 +55,10 @@ The `HttpComponentsClientHttpRequestFactory#setConnectTimeout` methods have been
 
 ### Breaking Changes
 
+#### HttpHeaders changes
+
+The `HttpHeaders` API has been revisited in 7.0. This class no longer extends the `MultiValueMap` contract. Underlying servers treat headers more like a collection of pairs, and many map-like operations do not behave or perform well, because headers are case-insensitive in the first place. We therefore removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [#33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
+
 #### `SpringExtension` extension context scope
 
 The `SpringExtension`, which integrates the Spring TestContext Framework into JUnit Jupiter, now uses a test-method scoped `ExtensionContext` (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). Although this change allows for consistent dependency injection semantics within `@Nested` test class hierarchies, it may constitute a breaking change for custom `TestExecutionListener` implementations.
@@ -81,10 +85,6 @@ can use such libraries directly and perform the rendering phase in web handlers.
 ### Null Safety
 
 Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/core/null-safety.html) and in the blog post [Null-safe applications with Spring Boot 4](https://spring.io/blog/2025/11/12/null-safe-applications-with-spring-boot-4).
-
-### HttpHeaders changes
-
-The `HttpHeaders` API has been revisited in 7.0; this class does not extend the `MultiValueMap` contract anymore. Underlying servers treat headers more like a collection of pairs, and many map-like operations do not behave or perform well, because headers are case-insensitive in the first place. We removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [gh-33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
 
 ### Servlet 6.1 and WebSocket 2.2
 
@@ -282,6 +282,10 @@ As of Spring Framework 7.0, an application context stored in the test context ca
 
 The `SpringExtension` for JUnit Jupiter now supports dependency injection into test class constructors and fields in `@⁠Nested` test class hierarchies using the same `ApplicationContext` that is used to perform dependency injection into lifecycle and test methods such `@⁠BeforeEach`, `@⁠AfterEach`, `@⁠Test`, etc. (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). This provides a more consistent programming model for `@Nested` tests. However, if you encounter issues after upgrading to Spring Framework 7.0, see [SpringExtension extension context scope](#springextension-extension-context-scope) for details on potentially breaking changes.
 
+### Bean Overrides for non-singleton Beans
+
+Bean Overrides such as `@MockitoBean`, `@MockitoSpyBean` and `@TestBean` can now be applied to non-singleton beans such as `prototype` or custom scoped beans.
+
 ### RestTestClient
 
 This is a popular enhancement request coming from the community: providing a non-reactive variant for `WebTestClient`.
@@ -289,10 +293,6 @@ Developers like the way `WebTestClient` can test live servers and mock setups, w
 
 This is now done with the new `RestTestClient`; you can bind it to a live server, an MVC `@Controller` or the application context.
 See the new [`RestTestClient` documentation section](https://docs.spring.io/spring-framework/reference/7.0/testing/resttestclient.html#page-title) for more.
-
-### Bean Overrides for non-singleton Beans
-
-Bean Overrides such as `@MockitoBean`, `@MockitoSpyBean` and `@TestBean` can now be applied to non-singleton beans such as `prototype` or custom scoped beans.
 
 ### Context Propagation for Kotlin Coroutines
 
