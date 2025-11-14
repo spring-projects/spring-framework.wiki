@@ -48,6 +48,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 * `ListenableFuture` in favor of `CompletableFuture`
 * WebJars support with `org.webjars:webjars-locator-core` in favor of `org.webjars:webjars-locator-lite`
 * OkHttp3 support
+* `Theme` support
 
 The `RequestContext#jstPresent` protected static field has been renamed to `JSTL_PRESENT` as part of [#35525](https://github.com/spring-projects/spring-framework/issues/35525).
 
