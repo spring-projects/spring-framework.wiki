@@ -85,7 +85,7 @@ can use such libraries directly and perform the rendering phase in web handlers.
 
 ### Null Safety
 
-Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details in [this dedicated section of the reference documentation](https://docs.spring.io/spring-frameworkreference/7.0.0/core/null-safety.html) and in the blog post [Null-safe applications with Spring Boot 4](https://spring.io/blog/2025/11/12/null-safe-applications-with-spring-boot-4).
+Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0.0/core/null-safety.html) and in the blog post [Null-safe applications with Spring Boot 4](https://spring.io/blog/2025/11/12/null-safe-applications-with-spring-boot-4).
 
 ### Servlet 6.1 and WebSocket 2.2
 
@@ -167,7 +167,7 @@ As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), 
 
 ### Null Safety
 
-The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-frameworkreference/7.0.0/core/null-safety.html).
+The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields, and related type usage. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration, and the capability to specify nullness for generic types, arrays, and vararg elements. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0.0/core/null-safety.html).
 
 ### Class-File API usage for Java 24+ apps
 
@@ -179,7 +179,7 @@ Java 24 introduced a new [Class-File API with JEP 484](https://openjdk.org/jeps/
 
 Applications should never attempt to register several beans within a single `@Bean` method in a `@Configuration` class. Similarly, `@Bean` methods should declare the most concrete type as their return type. Those requirements often get in the way of more flexible bean registrations when more logic is required, or when multiple registration is needed.
 
-This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-frameworkreference/7.0.0/core/beans/java/programmatic-bean-registration.html).
+This major version introduces a new programmatic bean registration mechanism with the `BeanRegistrar` contract that will help with such use cases. See the new ["Programmatic Bean Registration" section in the reference documentation](https://docs.spring.io/spring-framework/reference/7.0.0/core/beans/java/programmatic-bean-registration.html).
 
 ### `Optional` support with null-safe and Elvis operators in SpEL expressions
 
