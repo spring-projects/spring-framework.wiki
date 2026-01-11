@@ -286,6 +286,8 @@ Similar methods exist for `RestClient` and RestTemplate.
 
 As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html).
 
+As of Spring Framework 7.0.3, context pausing can be globally disabled by setting the `spring.test.context.cache.pause` property to `never`. This property can be set via a JVM system property or the `SpringProperties` mechanism.
+
 ### Improved Dependency Injection in `@Nested` Test Class Hierarchies
 
 The `SpringExtension` for JUnit Jupiter now supports dependency injection into test class constructors and fields in `@⁠Nested` test class hierarchies using the same `ApplicationContext` that is used to perform dependency injection into lifecycle and test methods such `@⁠BeforeEach`, `@⁠AfterEach`, `@⁠Test`, etc. (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). This provides a more consistent programming model for `@Nested` tests. However, if you encounter issues after upgrading to Spring Framework 7.0, see [SpringExtension extension context scope](#springextension-extension-context-scope) for details on potentially breaking changes.
