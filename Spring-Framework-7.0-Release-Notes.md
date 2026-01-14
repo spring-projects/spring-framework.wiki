@@ -284,9 +284,11 @@ Similar methods exist for `RestClient` and RestTemplate.
 
 ### Pausing of Test Application Contexts
 
-As of Spring Framework 7.0, an application context stored in the test context cache will be stopped when it is no longer actively in use and automatically restarted the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests. For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html).
+As of Spring Framework 7.0, an application context stored in the test context cache may be _paused_ when it is no longer actively in use and automatically _restarted_ the next time it is needed. This ensures that background processes within the context are not actively running while the context is not used by tests.
 
-As of Spring Framework 7.0.3, context pausing can be globally disabled by setting the `spring.test.context.cache.pause` property to `never`. This property can be set via a JVM system property or the `SpringProperties` mechanism.
+Prior to Spring Framework 7.0.3, unused application contexts for tests were always paused immediately. Beginning with Spring Framework 7.0.3, application contexts are only paused if the next context retrieved from the context cache is a different context. That is the default pause behavior; however, you can revert to always pausing unused contexts by setting the `spring.test.context.cache.pause` property to `always`. Similarly, you can completely disable the pausing feature by setting the `spring.test.context.cache.pause` property to `never`. This property can be set via a JVM system property or the `SpringProperties` mechanism.
+
+For more details, see the [reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/testing/testcontext-framework/ctx-management/context-pausing.html).
 
 ### Improved Dependency Injection in `@Nested` Test Class Hierarchies
 
