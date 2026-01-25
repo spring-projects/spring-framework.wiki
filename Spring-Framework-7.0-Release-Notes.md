@@ -237,7 +237,7 @@ static class HttpServicesConfiguration extends AbstractHttpServiceRegistrar {
 	@Bean
 	public RestClientHttpServiceGroupConfigurer groupConfigurer() {
 		return groups -> groups.filterByName("weather", "user")
-				.configureClient((group, builder) -> builder.defaultHeader("User-Agent", "My-Application"));
+			.forEachClient((group, builder) -> builder.defaultHeader("User-Agent", "My-Application"));
 	}
 
 }
