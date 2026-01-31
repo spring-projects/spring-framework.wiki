@@ -397,7 +397,7 @@ The following are additional general rules to apply when writing Javadoc:
 
 ### Testing Framework
 
-Tests must be written using JUnit Jupiter (a.k.a., JUnit 5).
+Tests must be written using JUnit Jupiter (i.e., the testing framework in JUnit 6).
 
 The only exceptions to the above rule are test classes in the `spring-test` module that specifically test Spring's integration with JUnit 4 and TestNG.
 
