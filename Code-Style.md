@@ -332,7 +332,7 @@ A field of a class should *always* be referenced using `this`. A method of a cla
 
 ### Local variable type inference
 
-The use of `var` for variable declarations (_local variable type inference_) is not permitted. Instead, declare variables using the concrete type or interface (where applicable).
+The use of `var` for variable declarations (_local variable type inference_) is not permitted. Instead, declare variables using the concrete type or interface (where applicable). Note, however, that `var` is permitted within test methods if used consistently within the test and preferably within the entire test class.
 
 ## Javadoc
 
