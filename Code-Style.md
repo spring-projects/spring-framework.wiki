@@ -246,61 +246,68 @@ Assert.state(event != null, "Event must not be null");
 
 ### Null Safety of APIs and fields
 
-The null-safety of Spring Framework APIs and fields must be specified using [related annotations](https://docs.spring.io/spring-framework/reference/core/null-safety.html), and consistency is enforced at build-time via [NullAway](https://github.com/uber/NullAway).
+The null-safety of Spring Framework APIs and fields must be specified using JSpecify annotations, and consistency is enforced at build-time via [NullAway](https://github.com/uber/NullAway). For details, see the [Null-safety](https://docs.spring.io/spring-framework/reference/core/null-safety.html) chapter of the reference manual.
 
 Packages are expected to define non-null as the default in `package-info.java`:
+
 ```java
-@NonNullApi
-@NonNullFields
+@NullMarked
 package org.springframework.mypackage;
+
+import org.jspecify.annotations.NullMarked;
 ```
 
-And nullable fields, return values and parameters are expected to be specified explicitly using `@Nullable`:
+Nullable fields, return values, and parameters are expected to be specified explicitly using `@Nullable`:
+
 ```java
-import org.springframework.lang.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class MyClass {
 
-	@Nullable
-	private Class<?> nullableType;
+	private @Nullable Class<?> nullableType;
 
 	public void setNullableType(@Nullable Class<?> nullableType) {
 		this.nullableType = nullableType;
 	}
 
-	@Nullable
-	public Class<?> getNullableType() {
+	public @Nullable Class<?> getNullableType() {
 		return this.nullableType;
 	}
 }
 ```
 
-[`org.springframework.lang.Contract` annotation](https://docs.spring.io/spring-framework/docs/6.2.0-SNAPSHOT/javadoc-api/org/springframework/lang/Contract.html) can be used to specify some aspects of the method behavior depending on the arguments that are then [taken in account by NullAway](https://github.com/uber/NullAway/wiki/Supported-Annotations#contracts). See for example how `@Contract` is used in Spring Framework codebase in the `Assert` class:
+Spring's [`@Contract`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/lang/Contract.html) annotation can be used to specify some aspects of the method behavior depending on the arguments that are then [taken in account by NullAway](https://github.com/uber/NullAway/wiki/Supported-Annotations#contracts). See for example how `@Contract` is used within the Spring Framework codebase in the `Assert` class:
+
 ```java
 public abstract class Assert {
 	// ...
+
 	@Contract("false, _ -> fail")
 	public static void state(boolean expression, String message) {
 		if (!expression) {
 			throw new IllegalStateException(message);
 		}
 	}
+
 	// ...
+
 	@Contract("null, _ -> fail")
 	public static void notNull(@Nullable Object object, String message) {
 		if (object == null) {
 			throw new IllegalArgumentException(message);
 		}
 	}
+
 	// ...
 }
 ```
 
-Those contract allows NullAway static analysis to understand that after an invocation of `Assert.state(value != null, "Value must not be null")` or `Assert.notNull(value, "Value must not be null")`, a nullable `value` can be considered as non nullable.
+Those contracts allow NullAway's static analysis to understand that after an invocation of `Assert.state(value != null, "Value must not be null")` or `Assert.notNull(value, "Value must not be null")`, a nullable `value` can be considered as non-nullable.
 
 Related guidelines:
+
  - When overriding a method, null-safety annotations of the super method need to be specified on the overridden method unless you want to override null-safety.
- - Use `@SuppressWarnings("NullAway")` when NullAway triggers irrelevant errors, which can happen due to [NullAway bugs or missing features](https://github.com/uber/NullAway/issues) or when the analysis is not able to prove null-safety (can happen with lambdas).
+ - Use `@SuppressWarnings("NullAway")` when NullAway triggers irrelevant errors, which can happen due to [NullAway bugs or missing features](https://github.com/uber/NullAway/issues) or when the analysis is not able to prove null-safety (for example, with lambdas).
 
 ### Use of @Override
 
