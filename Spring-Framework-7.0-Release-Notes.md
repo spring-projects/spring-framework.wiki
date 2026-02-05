@@ -89,10 +89,12 @@ can use such libraries directly and perform the rendering phase in web handlers.
 
 Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0.0/core/null-safety.html) and in the blog post [Null-safe applications with Spring Boot 4](https://spring.io/blog/2025/11/12/null-safe-applications-with-spring-boot-4).
 
-Spring Framework Kotlin APIs nullability may have changed, requiring code changes in Kotlin projects comsuming them due to:
+Spring Framework Kotlin APIs nullability may have changed, requiring code changes in Kotlin projects consuming them due to:
  - Spring Framework Java API nullability differences
  - Differences between JSR 305 and JSpecify interpretation by Kotlin
  - Kotlin extensions nullability refinements to align more closely with Java (for example in `JdbcOperations` [#35846](https://github.com/spring-projects/spring-framework/issues/35846) or `RestOperations` [#35852](https://github.com/spring-projects/spring-framework/issues/35852) ones)
+
+Java developers may need refinements when migrating from previous versions due to `MethodParameter#isOptional` behaving slightly differently due to the removal of JSR 305 dedicated support, as the pragmatic check on any `@Nullable` annotations at parameter level now only check the local annotations, not the inherited ones.
 
 ### Servlet 6.1 and WebSocket 2.2
 
