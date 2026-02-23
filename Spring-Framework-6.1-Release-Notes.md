@@ -17,6 +17,8 @@ Several deprecated classes, constructors, and methods have been removed across t
 
 `LocalVariableTableParameterNameDiscoverer` has been removed in 6.1. Consequently, code within the Spring Framework and Spring portfolio frameworks no longer attempts to deduce parameter names by parsing bytecode. If you experience issues with dependency injection, property binding, SpEL expressions, or other use cases that depend on the names of parameters, you should compile your Java sources with the common Java 8+ `-parameters` flag for parameter name retention (instead of relying on the `-debug` compiler flag) in order to be compatible with `StandardReflectionParameterNameDiscoverer`. The Groovy compiler also supports a `-parameters` flag for the same purpose. With the Kotlin compiler, use the `-java-parameters` flag.
 
+> Note that if you are using Java Agents in your deployment, such agents can modify the bytecode and lose the "parameters" information at runtime. This has been [fixed in JDK 19](https://bugs.openjdk.org/browse/JDK-8240908) and might get backported to oder JDK versions. In the meantime, we recommend running your application on a modern JDK if you are hitting this problem.
+
 Maven users need to configure the `maven-compiler-plugin` for Java source code:
 
 ```xml
