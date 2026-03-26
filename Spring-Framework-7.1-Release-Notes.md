@@ -8,6 +8,7 @@
 This new generation raises its minimum requirements for the following:
 
 * [Jackson 3.1 for LTS support](https://github.com/FasterXML/jackson-future-ideas/discussions/84#discussioncomment-15465453)
+* Hibernate ORM 7.3 support; runtime compatibility with Hibernate ORM 7.1 and 7.2 is retained for the time being.
 
 
 ### Removed APIs
