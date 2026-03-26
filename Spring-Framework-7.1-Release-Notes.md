@@ -35,6 +35,16 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 
 ### Deprecations
 
+* The `AllEncompassingFormHttpMessageConverter` is deprecated in favor of the new `MultipartHttpMessageConverter`. It is not configured by default anymore in HTTP clients and server applications.
+
 
 ## New and Noteworthy
+
+### Improved Multipart support
+
+Before Spring Framework 7.1, Multipart payloads could be read/written in Spring MVC applications with the [Servlet Multipart Resolver support](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/multipart.html#page-title). `RestTemplate` and `RestClient` could send Multipart requests thanks to the `FormHttpMessageConverter`. This means HTTP clients could not read multipart responses and you couldn't thoroughly test your Multipart endpoints with `RestTestClient`.
+
+As of 7.1, Spring Framework now dedicates `FormHttpMessageConverter` to URL encoded forms and ships a new `MultipartHttpMessageConverter` that can write **and read** Multipart payloads.
+
+Check out in the reference documentation [how `RestClient` can parse Multipart responses as `MultiValueMap`](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/integration/rest-clients.html#_multipart) and how you can [use `RestTestClient` to test your Multipart server endpoints](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/testing/resttestclient.html#resttestclient.multipart).
 
