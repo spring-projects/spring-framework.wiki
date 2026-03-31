@@ -50,3 +50,5 @@ As of 7.1, Spring Framework now dedicates `FormHttpMessageConverter` to URL enco
 
 Check out in the reference documentation [how `RestClient` can parse Multipart responses as `MultiValueMap`](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/integration/rest-clients.html#_multipart) and how you can [use `RestTestClient` to test your Multipart server endpoints](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/testing/resttestclient.html#resttestclient.multipart).
 
+When using [`RestTestClient` with `MockMvc`](https://docs.spring.io/spring-framework/reference/testing/resttestclient.html#resttestclient.controller-config), integration tests will now support handling multipart requests sent by `RestTestClient`.
+
