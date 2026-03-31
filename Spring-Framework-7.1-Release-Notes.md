@@ -36,6 +36,7 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 
 ### Deprecations
 
+* As announced in [the state of HTTP clients in Spring](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) blog post, `RestTemplate` and related types are formally deprecated as of 7.1. Their actual removal is scheduled for Spring Framework 8.0 (not yet scheduled).
 * The `AllEncompassingFormHttpMessageConverter` is deprecated in favor of the new `MultipartHttpMessageConverter`. It is not configured by default anymore in HTTP clients and server applications.
 
 
