@@ -10,7 +10,7 @@ for the build system.
 ### Before You Start
 
 To build you will need [Git](https://docs.github.com/en/get-started/quickstart/set-up-git) and
-[JDK 24](https://bell-sw.com/pages/downloads/#jdk-24).
+[JDK 24](https://bell-sw.com/pages/downloads/#jdk-25).
 
 For users of SDKMAN, Spring Framework provides `.sdkmanrc` files that configures the current Java version in your console.
 Simply use `sdk env` to do so.
