@@ -226,6 +226,11 @@ After `JdbcClient` and `RestClient` in 6.1, Spring Framework 7.0 introduces a `J
 
 `JmsClient` provides reusable operation handles which can be configured with custom QoS settings. With a similar design, `JdbcClient` conveniently provides statement-level settings such as fetch size, max rows, and query timeout now.
 
+### Trusted Packages for Jackson JMS Converters
+
+Since Spring Framework 7.0.8, the packages authorized for deserialization in Jackson JMS coverters may now be limited via the new `setTrustedPackages(String... trustedPackages)` methods in `org.springframework.jms.support.converter.MappingJackson2MessageConverter` and `org.springframework.jms.support.converter.JacksonJsonMessageConverter`.
+
+
 ### API Versioning
 
 Spring MVC and WebFlux now provide first class support for API versioning. On the server side, you can map requests to controller methods and route requests to functional endpoints by taking into account the API version of the request. You can configure how the API version is resolved, parsed, and validated, mark versions as deprecated in order to notify clients, and more. On the client side, there is support for setting the API version on requests in `RestClient`, `WebClient`, and also with HTTP interface clients. On the testing side, there is support in `WebTestClient` as well as in MockMvc.
