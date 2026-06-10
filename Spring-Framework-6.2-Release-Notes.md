@@ -87,6 +87,8 @@ The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTas
 
 STOMP over WebSocket configuration now orders components it declares at 0 in order to be ahead of Boot's WebServerStartStopLifecycle default phase. See [#27519](https://github.com/spring-projects/spring-framework/issues/27519)
 
+As of Spring Framework 6.2.19, the packages authorized for deserialization with Jackson JMS converters may now be limited via the new `setTrustedPackages(String... trustedPackages)` methods in `org.springframework.jms.support.converter.MappingJackson2MessageConverter` and `org.springframework.jms.support.converter.JacksonJsonMessageConverter`.
+
 ### Testing
 
 Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details. If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
