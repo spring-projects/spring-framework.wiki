@@ -56,6 +56,8 @@ As of 6.2, the placeholder can also be escaped, e.g. `This is a \\${test}!` eval
 
 `PropertyAccessor` implementations that specify target types for which they should apply now properly take precedence over generic, fallback property accessors such as the `ReflectivePropertyAccessor`. Consequently, the order in which accessors are evaluated may change when upgrading to Spring Framework 6.2. If you notice unexpected behavior for property access in SpEL expressions, you may need to revise the `canRead()` and `canWrite()` implementations of the property accessors used in your application or register accessors in a different order.
 
+Since Spring Framework 6.2.19, the number of operations performed during the evaluation of a SpEL expression cannot exceed 10,000 by default; however, the `maxOperations` value is configurable. If you create a `SpelExpressionParser` programmatically (the recommend approach), you can specify a custom `maxOperations` value when creating the `SpelParserConfiguration` that you provide to the `SpelExpressionParser`. If you are not able to configure an explicit value for `maxOperations` via `SpelParserConfiguration`, you can set a JVM system property or [Spring property](https://docs.spring.io/spring-framework/reference/6.2/appendix.html#appendix-spring-properties) named `spring.expression.maxOperations` to the maximum number of operations required by your application.
+
 ### HTTP Clients
 
 The behavior of the  `RestClient` API has been changed to better align with other clients and to fix observability issues.
