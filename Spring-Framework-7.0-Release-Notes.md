@@ -62,6 +62,12 @@ The `HttpComponentsClientHttpRequestFactory#setConnectTimeout` methods have been
 
 The `HttpHeaders` API has been revisited in 7.0. This class no longer extends the `MultiValueMap` contract. Underlying servers treat headers more like a collection of pairs, and many map-like operations do not behave or perform well, because headers are case-insensitive in the first place. We therefore removed several methods as a result and introduced fallbacks as immediately `@Deprecated`, like `HttpHeaders#asMultiValueMap`. Please consider other methods as much as possible. See [#33913](https://github.com/spring-projects/spring-framework/issues/33913) for more details.
 
+#### Spring Expression Language Max Operations
+
+Since Spring Framework 7.0.8, the number of operations performed during the evaluation of a SpEL expression cannot exceed 10,000 by default. If the limit is exceeded an exception will be thrown, halting evaluation. Although most applications will not be affected by this limit, this change in behavior may constitute a breaking change for applications that make use of complex SpEL expressions. It is recommended that applications either keep the default limit in place or reduce the limit to suit the actual use case. However, it is also possible to increase the limit if absolutely necessary.
+
+If you create a `SpelExpressionParser` programmatically (the recommend approach), you can specify a custom `maxOperations` limit when creating the `SpelParserConfiguration` that you provide to the `SpelExpressionParser`. If you are not able to configure an explicit value for `maxOperations` via `SpelParserConfiguration`, you can set a JVM system property or [Spring property](https://docs.spring.io/spring-framework/reference/6.2/appendix.html#appendix-spring-properties) named `spring.expression.maxOperations` to the maximum number of operations required by your application.
+
 #### `SpringExtension` extension context scope
 
 The `SpringExtension`, which integrates the Spring TestContext Framework into JUnit Jupiter, now uses a test-method scoped `ExtensionContext` (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). Although this change allows for consistent dependency injection semantics within `@Nested` test class hierarchies, it may constitute a breaking change for custom `TestExecutionListener` implementations.
