@@ -34,6 +34,13 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 }
 ```
 
+#### HandlerMappingIntrospector removed
+
+This class was mainly for internal use by Spring Security. However, given that it implemented `CorsConfigurationSource` and that it was a bean, some applications may have see the absence of a `CorsConfigurationSource` bean. This was never an intended use of `HandlerMappingIntrospector` and there is no direct replacement nor remediation advice which would depend on the details of the actual application and use case.
+
+
+
+
 ### Deprecations
 
 * As announced in [the state of HTTP clients in Spring](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) blog post, `RestTemplate` and related types are formally deprecated as of 7.1. Their actual removal is scheduled for Spring Framework 8.0 (not yet scheduled).
