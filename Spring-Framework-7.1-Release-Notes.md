@@ -51,6 +51,43 @@ This class was mainly for internal use by Spring Security. However, given that i
 
 ## New and Noteworthy
 
+### HTTP QUERY support
+
+[RFC 10008 introduces the new `QUERY` HTTP method](https://www.rfc-editor.org/info/rfc10008/). This spans the gap between `GET` and `POST`: `QUERY` is an idempotent method with a request body. This is a brand new standard and the industry is starting to adopt it. This release ships minimal support to unlock your typical use case.
+
+For example:
+
+```java
+@RestController
+public class TestController {
+
+  @RequestMapping(method = RequestMethod.QUERY, path = "/form", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+  public ResponseEntity<String> form(@RequestParam String name) {
+    return ResponseEntity.ok("hello: " + name);
+  }
+
+  @RequestMapping(method = RequestMethod.QUERY, path = "/body", consumes = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<String> body(@RequestBody Project project) {
+    return ResponseEntity.ok("project: " + project.id);
+  }
+
+  public record Project (String name, String id) {
+
+  }
+
+}
+```
+
+You can test these endpoints with the following curl commands:
+
+```
+$ curl -X QUERY -d "name=spring" http://localhost:8080/form
+$ curl -X QUERY -H "Content-Type: application/json" -d '{"name":"Spring Framework", "id":"spring-framework"}' http://localhost:8080/body
+```
+
+We are not shipping a `@QueryMapping` annotation or DSL extensions for now; we will gradually add more features as industry adoption increases.
+
+
 ### Improved Multipart support
 
 Before Spring Framework 7.1, Multipart payloads could be read/written in Spring MVC applications with the [Servlet Multipart Resolver support](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/multipart.html#page-title). `RestTemplate` and `RestClient` could send Multipart requests thanks to the `FormHttpMessageConverter`. This means HTTP clients could not read multipart responses and you couldn't thoroughly test your Multipart endpoints with `RestTestClient`.
