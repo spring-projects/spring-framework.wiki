@@ -68,6 +68,12 @@ Since Spring Framework 7.0.8, the number of operations performed during the eval
 
 If you create a `SpelExpressionParser` programmatically (the recommend approach), you can specify a custom `maxOperations` limit when creating the `SpelParserConfiguration` that you provide to the `SpelExpressionParser`. If you are not able to configure an explicit value for `maxOperations` via `SpelParserConfiguration`, you can set a JVM system property or [Spring property](https://docs.spring.io/spring-framework/reference/6.2/appendix.html#appendix-spring-properties) named `spring.expression.maxOperations` to the maximum number of operations required by your application.
 
+#### `SimpleEvaluationContext` no longer supports expression compilation by default
+
+As of Spring Framework 7.0.9, `SimpleEvaluationContext` no longer supports expression compilation by default, regardless of the compiler mode configured via `SpelParserConfiguration` or the `spring.expression.compiler.mode` system property or Spring property. See [#37035](https://github.com/spring-projects/spring-framework/issues/37035) for details.
+
+Applications that intentionally use `SimpleEvaluationContext` with trusted expressions and that require compilation for performance reasons can opt in by calling `withCompilationSupported()` on the `SimpleEvaluationContext` builder. Care should be taken when opting in to compilation, as doing so removes the safety guards applied during interpreted evaluation.
+
 #### `SpringExtension` extension context scope
 
 The `SpringExtension`, which integrates the Spring TestContext Framework into JUnit Jupiter, now uses a test-method scoped `ExtensionContext` (see [#35697](https://github.com/spring-projects/spring-framework/issues/35697)). Although this change allows for consistent dependency injection semantics within `@Nested` test class hierarchies, it may constitute a breaking change for custom `TestExecutionListener` implementations.
