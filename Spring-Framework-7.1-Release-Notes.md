@@ -38,7 +38,7 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 
 This class was formerly for internal use by Spring Security to perform path checks aligned with Spring MVC. It also implemented `CorsConfigurationSource` to allow CORS checks based on `@CrossOrigin` annotations on controllers. As a result of the removal, applications may now experience the absence of a `CorsConfigurationSource` bean.
 
-`HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. CORS checks are built into the `DispatcherServlet` and there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightHttpRequestHandler` bean to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
+`HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. Generally as CORS checks are built into the `DispatcherServlet` there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightHttpRequestHandler` bean to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
 
 
 
