@@ -50,6 +50,7 @@ This class was formerly for internal use by Spring Security to perform path chec
 * The `AllEncompassingFormHttpMessageConverter` is deprecated in favor of the new `MultipartHttpMessageConverter`. It is not configured by default anymore in HTTP clients and server applications.
 * The `disallowedFields` property of `DataBinder` is deprecated as it is fragile and easy to get out of sync with the actual properties over time. Please use constructor binding, a model object designed for the expected inputs, or `allowedFields` instead.
 * the Apache Derby project is retired since 2023 and this release deprecates its support.
+* `org.springframework.beans.PropertyAccessorUtils` has been deprecated in favor of the new `PropertyPath` type and its dedicated parser. This introduces a tighter grammar and parsing for bean property paths in general.
 
 ## New and Noteworthy
 
