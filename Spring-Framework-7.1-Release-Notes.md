@@ -38,8 +38,7 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 
 #### Default limits set for WebFlux multipart parsing
 
-WebFlux multipart parsing now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50. Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications.
-
+`DefaultPartHttpMessageReader` now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50. Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications. Use `ServerCodecConfigurer` in the WebFlux config to set a customized `MultipartHttpMessageReader`.
 
 
 #### HandlerMappingIntrospector removed
