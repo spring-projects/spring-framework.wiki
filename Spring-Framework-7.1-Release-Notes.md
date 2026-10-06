@@ -41,6 +41,10 @@ This class was formerly for internal use by Spring Security to perform path chec
 
 `HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. Generally as CORS checks are built into the `DispatcherServlet` there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightHttpRequestHandler` bean to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
 
+#### ProblemDetail instance is no longer set automatically
+
+Previously it was set to the request path, but RFC 9457 defines this as a URI identifier for a specific occurrence of the problem, potentially also returning information about the problem. A plain request path doesn't meet that definition. Applications can set the field directly on `ProblemDetail` or `ErrorResponse` locally, or configure an `ErrorResponse.Interceptor` through the MVC or WebFlux Java config.
+
 
 
 ### Deprecations
