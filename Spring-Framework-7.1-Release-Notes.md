@@ -35,6 +35,13 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 }
 ```
 
+
+#### Default limits set for WebFlux multipart parsing
+
+WebFlux multipart parsing now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50. Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications.
+
+
+
 #### HandlerMappingIntrospector removed
 
 This class was formerly for internal use by Spring Security to perform path checks aligned with Spring MVC. It also implemented `CorsConfigurationSource` to allow CORS checks based on `@CrossOrigin` annotations on controllers. As a result of the removal, applications may now experience the absence of a `CorsConfigurationSource` bean.
