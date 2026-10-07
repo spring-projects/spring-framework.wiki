@@ -75,6 +75,16 @@ Applications that rely on the previous behavior, for example alerts that count a
 
 ## New and Noteworthy
 
+### JPA 4.0 and Hibernate 8.0 support
+
+Spring Framework 7.1 extends its optional support for the upcoming JPA 4.0 and Hibernate ORM 8.0, building on the `EntityAgent` support from [#36025](https://github.com/spring-projects/spring-framework/issues/36025):
+
+- `@PersistenceAgent` injection is supported by `PersistenceAnnotationBeanPostProcessor` ([#36264](https://github.com/spring-projects/spring-framework/issues/36264)).
+- `PersistenceUnitInfo` implementations expose the new JPA 4.0 package and module descriptor discovery callbacks. Annotated `module-info` classes are discovered next to `package-info` classes ([#37316](https://github.com/spring-projects/spring-framework/issues/37316)).
+- `SpringBeanContainer` is aligned with the revised Hibernate 8.0 `BeanContainer` SPI, including lazy access to "bootstrap-safe" beans. This also fixes `MultiTenantConnectionProvider`, which Hibernate now retrieves as a managed bean ([#37381](https://github.com/spring-projects/spring-framework/issues/37381)).
+
+Existing applications can already run against Hibernate 8.0 on Spring Framework 7.0.10, which provides the same behavior as with JPA 3.2 and Hibernate 7.x ([#37315](https://github.com/spring-projects/spring-framework/issues/37315)). The new JPA 4.0 features need 7.1.
+
 ### HTTP QUERY support
 
 [RFC 10008 introduces the new `QUERY` HTTP method](https://www.rfc-editor.org/info/rfc10008/). This spans the gap between `GET` and `POST`: `QUERY` is an idempotent method with a request body. This is a brand new standard and the industry is starting to adopt it. This release ships minimal support to unlock your typical use case.
