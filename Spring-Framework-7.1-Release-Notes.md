@@ -51,6 +51,17 @@ This class was formerly for internal use by Spring Security to perform path chec
 
 Previously it was set to the request path, but RFC 9457 defines this as a URI identifier for a specific occurrence of the problem, potentially also returning information about the problem. A plain request path doesn't meet that definition. Applications can set the field directly on `ProblemDetail` or `ErrorResponse` locally, or configure an `ErrorResponse.Interceptor` through the MVC or WebFlux Java config.
 
+#### Server errors are recorded on the HTTP server observation
+
+Exceptions that are translated to a 5xx response by `ResponseEntityExceptionHandler` (MVC and WebFlux), `ResponseStatusExceptionResolver` and `DefaultHandlerExceptionResolver` are now recorded as the error of the current HTTP server observation ([#37384](https://github.com/spring-projects/spring-framework/issues/37384)). Previously, these exceptions were handled without the observation seeing them.
+
+As a result, for such requests:
+- The `error` key of the `http.server.requests` metrics is now the exception name instead of `none`.
+- Traces mark the server span as failed and carry the exception.
+
+Client errors (4xx) are never recorded, so dashboards and alerts on those are unchanged.
+
+Applications that rely on the previous behavior, for example alerts that count a non-`none` `error` value as an unexpected failure, may see more server errors than before. These requests were already counted with `outcome=SERVER_ERROR`, but without the exception. The change can be reverted for specific exceptions with a custom `ObservationConvention` that ignores the error.
 
 
 ### Deprecations
@@ -110,4 +121,36 @@ As of 7.1, Spring Framework now dedicates `FormHttpMessageConverter` to URL enco
 Check out in the reference documentation [how `RestClient` can parse Multipart responses as `MultiValueMap`](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/integration/rest-clients.html#_multipart) and how you can [use `RestTestClient` to test your Multipart server endpoints](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/testing/resttestclient.html#resttestclient.multipart).
 
 When using [`RestTestClient` with `MockMvc`](https://docs.spring.io/spring-framework/reference/testing/resttestclient.html#resttestclient.controller-config), integration tests will now support handling multipart requests sent by `RestTestClient`.
+
+
+### Problem Details for error handling in Spring MVC
+
+Spring MVC can now render any unhandled exception as an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem detail, without requiring a `@ControllerAdvice` that extends `ResponseEntityExceptionHandler` ([#37380](https://github.com/spring-projects/spring-framework/issues/37380)).
+
+This is opt-in through `WebMvcConfigurer`:
+
+```java
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+      @Override
+      public void configureProblemDetails(ProblemDetailsConfigurer configurer) {
+              configurer.renderUnhandledExceptions(true);
+      }
+}
+```
+
+With this enabled, exceptions that no `@ExceptionHandler` method handles are rendered as `application/problem+json` responses ([#37398](https://github.com/spring-projects/spring-framework/issues/37398)):
+- `ErrorResponse` exceptions, `ResponseStatusException` and `@ResponseStatus` exceptions keep their status and detail.
+- Framework exceptions get the same status and detail as `ResponseEntityExceptionHandler`.
+- Any other exception results in a generic 500 response. The exception message is never exposed.
+- Type, title and detail can be customized through the `MessageSource`.
+
+Browsers can get an HTML error page instead of JSON. An `ErrorResponseViewResolver` is called when the client prefers HTML, so applications can render problem details with their own error templates ([#37400](https://github.com/spring-projects/spring-framework/issues/37400)):
+
+```java
+configurer.viewResolver((request, problemDetail, errorResponse) ->
+              new ModelAndView("error/" + problemDetail.getStatus(),
+                              Map.of("problem", problemDetail)));
+```
 
