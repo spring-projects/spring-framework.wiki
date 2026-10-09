@@ -63,6 +63,12 @@ Client errors (4xx) are never recorded, so dashboards and alerts on those are un
 
 Applications that rely on the previous behavior, for example alerts that count a non-`none` `error` value as an unexpected failure, may see more server errors than before. These requests were already counted with `outcome=SERVER_ERROR`, but without the exception. The change can be reverted for specific exceptions with a custom `ObservationConvention` that ignores the error.
 
+#### Default message converters in `RestClient.Builder`
+
+Prior to Framework 7.1, calling `RestClient.Builder#configureMessageConverters` (or the `RestTestClient.Builder` variant) turned off the auto-detection of default message converters: only converters configured explicitly were registered, unless `registerDefaults()` was called ([#36747](https://github.com/spring-projects/spring-framework/issues/36747)). As of Framework 7.1, the `HttpMessageConverters.ClientBuilder` always starts from the default converters, which aligns with the Spring MVC and `WebClient` configuration. Overriding a single converter with `withJsonConverter` or adding one with `addCustomConverter` now keeps all other default converters.
+
+Applications that relied on the previous behavior to configure a minimal set of converters should now `disableDefaults()` explicitly.
+Converters set with the deprecated `RestClient.Builder#messageConverters` methods are not affected. Spring Boot applications using the auto-configured `RestClient.Builder` are not affected either, since Boot already registers default converters.
 
 ### Deprecations
 
