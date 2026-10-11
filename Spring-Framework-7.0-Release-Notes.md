@@ -179,9 +179,9 @@ More details on the related changes can be found in [#33847](https://github.com/
 
 As of [#31839](https://github.com/spring-projects/spring-framework/issues/31839), CORS Pre-Flight requests are not rejected anymore when the CORS configuration is empty.
 
-### `WebClient` behavior changes for Reactor client
+### `RestClient` behavior changes for Reactor client
 
-As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), the Reactor client (when used with `WebClient`) will automatically opt-in for the system properties for proxy configuration, `https.proxyHost` and `https.proxyPort`.
+As of [#34850](https://github.com/spring-projects/spring-framework/pull/34850), the Reactor client (when used with `RestClient` or `RestTemplate` via `ReactorClientHttpRequestFactory`) will automatically opt-in for the system properties for proxy configuration, `https.proxyHost` and `https.proxyPort`. `WebClient` with `ReactorClientHttpConnector` follows suit in Spring Framework 7.1 (see [#36654](https://github.com/spring-projects/spring-framework/pull/36654)).
 
 
 ## New and Noteworthy
