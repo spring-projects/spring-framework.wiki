@@ -14,6 +14,12 @@ This new generation raises its minimum requirements for the following:
 
 ### Removed APIs
 
+#### `HandlerMappingIntrospector` removed
+
+`HandlerMappingIntrospector` has been removed ([#36481](https://github.com/spring-projects/spring-framework/issues/36481)). This class was formerly for internal use by Spring Security to perform path checks aligned with Spring MVC. It also implemented `CorsConfigurationSource` to allow CORS checks based on `@CrossOrigin` annotations on controllers. As a result of the removal, applications may now experience the absence of a `CorsConfigurationSource` bean.
+
+`HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. Generally as CORS checks are built into the `DispatcherServlet` there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightRequestHandler` bean (now `DefaultPreFlightRequestHandler`) to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
+
 ### Breaking Changes
 
 #### JAXB message converter auto-detection
@@ -38,18 +44,12 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 
 #### Default limits set for WebFlux multipart parsing
 
-`DefaultPartHttpMessageReader` now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50. Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications. Use `ServerCodecConfigurer` in the WebFlux config to set a customized `MultipartHttpMessageReader`.
+`DefaultPartHttpMessageReader` now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50 ([#36928](https://github.com/spring-projects/spring-framework/issues/36928)). Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications and with Tomcat for the number of parts. Use `ServerCodecConfigurer` in the WebFlux config to register a `MultipartHttpMessageReader` that delegates to a customized `DefaultPartHttpMessageReader`.
 
 
-#### HandlerMappingIntrospector removed
+#### `ProblemDetail` "instance" field is no longer set automatically
 
-This class was formerly for internal use by Spring Security to perform path checks aligned with Spring MVC. It also implemented `CorsConfigurationSource` to allow CORS checks based on `@CrossOrigin` annotations on controllers. As a result of the removal, applications may now experience the absence of a `CorsConfigurationSource` bean.
-
-`HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. Generally as CORS checks are built into the `DispatcherServlet` there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightHttpRequestHandler` bean to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
-
-#### ProblemDetail instance is no longer set automatically
-
-Previously it was set to the request path, but RFC 9457 defines this as a URI identifier for a specific occurrence of the problem, potentially also returning information about the problem. A plain request path doesn't meet that definition. Applications can set the field directly on `ProblemDetail` or `ErrorResponse` locally, or configure an `ErrorResponse.Interceptor` through the MVC or WebFlux Java config.
+The `instance` field of `ProblemDetail` is no longer set automatically ([#35969](https://github.com/spring-projects/spring-framework/issues/35969)). Previously it was set to the request path, but RFC 9457 defines this as a URI identifier for a specific occurrence of the problem, potentially also returning information about the problem. A plain request path doesn't meet that definition. Applications can set the field directly on `ProblemDetail` or `ErrorResponse` locally, or configure an `ErrorResponse.Interceptor` through the MVC or WebFlux Java config.
 
 #### Server errors are recorded on the HTTP server observation
 
@@ -65,15 +65,31 @@ Applications that rely on the previous behavior, for example alerts that count a
 
 #### Default message converters in `RestClient.Builder`
 
-Prior to Framework 7.1, calling `RestClient.Builder#configureMessageConverters` (or the `RestTestClient.Builder` variant) turned off the auto-detection of default message converters: only converters configured explicitly were registered, unless `registerDefaults()` was called ([#36747](https://github.com/spring-projects/spring-framework/issues/36747)). As of Framework 7.1, the `HttpMessageConverters.ClientBuilder` always starts from the default converters, which aligns with the Spring MVC and `WebClient` configuration. Overriding a single converter with `withJsonConverter` or adding one with `addCustomConverter` now keeps all other default converters.
+Prior to Framework 7.1, calling `RestClient.Builder#configureMessageConverters` (or the `RestTestClient.Builder` variant) turned off the auto-detection of default message converters: only converters configured explicitly were registered, unless `registerDefaults()` was called ([#36747](https://github.com/spring-projects/spring-framework/issues/36747)). As of Spring Framework 7.1, the `HttpMessageConverters.ClientBuilder` always starts from the default converters, which aligns with the Spring MVC and `WebClient` configuration. Overriding a single converter with `withJsonConverter` or adding one with `addCustomConverter` now keeps all other default converters.
 
 Applications that relied on the previous behavior to configure a minimal set of converters should now `disableDefaults()` explicitly.
 Converters set with the deprecated `RestClient.Builder#messageConverters` methods are not affected. Spring Boot applications using the auto-configured `RestClient.Builder` are not affected either, since Boot already registers default converters.
 
+#### Consistent handling of `0` timeouts in HTTP clients
+
+A timeout of `0` is now consistently treated as "no timeout" for connect, read, and block timeouts in our HTTP client support ([#37425](https://github.com/spring-projects/spring-framework/issues/37425)). Previously, `ReactorClientHttpRequestFactory` rejected a read timeout of `0`, `JettyClientHttpRequestFactory` failed every request for a read timeout of `Duration.ZERO`, and a block timeout of `Duration.ZERO` for HTTP Service clients (`AbstractReactorHttpExchangeAdapter#setBlockTimeout`) failed every blocking request. The same applies to the block timeout in `RSocketServiceProxyFactory` ([#37451](https://github.com/spring-projects/spring-framework/issues/37451)) and the response timeout in `WebTestClient` ([#37454](https://github.com/spring-projects/spring-framework/issues/37454)).
+
+In addition, negative timeouts are now rejected, and sub-millisecond `Duration` values are rejected wherever they would otherwise be truncated to `0`. Applications that relied on negative values being ignored by `SimpleClientHttpRequestFactory` (falling back to the system default) should no longer set the timeout, and applications that relied on sub-millisecond values being treated as infinite should use `0` instead.
+
+#### `WebClient` applies proxy system properties with Reactor Netty
+
+The default `HttpClient` created by `ReactorClientHttpConnector` now applies Reactor Netty's `proxyWithSystemProperties()`, so `WebClient` honors JVM proxy system properties such as `https.proxyHost` and `https.proxyPort` ([#36654](https://github.com/spring-projects/spring-framework/pull/36654)). This aligns with `ReactorClientHttpRequestFactory`, which has done so since Spring Framework 7.0 ([#34850](https://github.com/spring-projects/spring-framework/pull/34850)). To opt out, pass a custom `HttpClient` to the `ReactorClientHttpConnector` constructor, or call `noProxy()` in the `HttpClient` mapper function.
+
+#### Default context configuration in test class hierarchies
+
+The Spring TestContext Framework now reliably detects _default_ context configuration (such as static nested `@Configuration` classes or default XML configuration files) for all superclasses and enclosing classes of a test class ([#31456](https://github.com/spring-projects/spring-framework/issues/31456)). Previously, such default configuration was ignored if the type hierarchy or enclosing class hierarchy (for `@Nested` test classes) did not declare `@ContextConfiguration`; for example, for a subclass or `@Nested` class of a test class annotated only with `@SpringBootTest`. As a result, tests may now encounter unexpected beans in their `ApplicationContext` or outright failures.
+
+Since Spring Framework 7.0.6, a warning is logged whenever such default context configuration is detected but ignored, which helps to identify affected tests before upgrading. If you do not want such configuration to be processed, you can apply `@ContextConfiguration` only where you actually want such classes to be processed, remove the `@Configuration` declaration, or move static nested `@Configuration` classes to standalone top-level classes. See the [Default Context Configuration](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/testing/testcontext-framework/ctx-management/default-config.html) section of the reference manual for details.
+
 ### Deprecations
 
 * As announced in [the state of HTTP clients in Spring](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) blog post, `RestTemplate` and related types are formally deprecated as of 7.1. Their actual removal is scheduled for Spring Framework 8.0 (not yet scheduled).
-* The default constructors of `ForwardedHeaderFilter` (Spring MVC) and `ForwardedHeaderTransformer` (WebFlux) have been deprecated in favour of a new one with a boolean argument whether to use the standard "Forwarded" header or the "X-Forwarded" alternative headers. A separate property enables use of "X-Forwarded-Prefix" if needed. This makes forwarded header processing more deterministic and aligned with what is expected from the proxy. Please, see the updated [Security Considerations](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/web/webmvc/filters.html#filters-forwarded-headers-security) section, as well as related changes in Spring Boot https://github.com/spring-projects/spring-boot/issues/51030.
+* The default constructors of `ForwardedHeaderFilter` (Spring MVC) and `ForwardedHeaderTransformer` (WebFlux) have been deprecated for removal in favor of a new one with a boolean argument whether to use the standard "Forwarded" header or the "X-Forwarded" alternative headers (see [#37072](https://github.com/spring-projects/spring-framework/issues/37072)). A separate property enables use of "X-Forwarded-Prefix" if needed. This makes forwarded header processing more deterministic and aligned with what is expected from the proxy. Please, see the updated [Security Considerations](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/web/webmvc/filters.html#filters-forwarded-headers-security) section, as well as related changes in Spring Boot (see [spring-boot/51030](https://github.com/spring-projects/spring-boot/issues/51030)).
 * The `AllEncompassingFormHttpMessageConverter` is deprecated in favor of the new `MultipartHttpMessageConverter`. It is not configured by default anymore in HTTP clients and server applications.
 * The `disallowedFields` property of `DataBinder` is deprecated as it is fragile and easy to get out of sync with the actual properties over time. Please use constructor binding, a model object designed for the expected inputs, or `allowedFields` instead.
 * the Apache Derby project is retired since 2023 and this release deprecates its support.
