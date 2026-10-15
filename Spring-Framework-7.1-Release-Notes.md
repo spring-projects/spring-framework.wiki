@@ -186,3 +186,11 @@ configurer.viewResolver((request, problemDetail, errorResponse) ->
                               Map.of("problem", problemDetail)));
 ```
 
+
+### JSON comparison with JsonUnit in spring-test
+
+The JSONassert library is no longer maintained. To keep the JSON comparison features of `spring-test` working, they now support [JsonUnit](https://github.com/lukas-krecan/JsonUnit) as well. This covers the `json(...)` methods of `WebTestClient`, `RestTestClient`, MockMvc and `MockRestServiceServer`, as well as the JSON assertions in `MockMvcTester`.
+
+Spring detects the library at runtime, so adding `net.javacrumbs.json-unit:json-unit-core` to the test classpath is enough. If both JsonUnit and JSONassert are present, JsonUnit is used, and assertion failure messages will look different. `JsonComparator.of(JsonCompareMode)` exposes this detection for custom use.
+
+For richer assertions, developers can keep using JsonUnit's own [`json-unit-spring`](https://github.com/lukas-krecan/JsonUnit#spring) integration.
