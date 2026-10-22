@@ -22,6 +22,10 @@ This new generation raises its minimum requirements for the following:
 
 ### Breaking Changes
 
+#### `PropertySource.toString()` no longer depends on the log level
+
+`PropertySource.toString()` now consistently produces concise output consisting of the simple class name and the name of the property source, for example `MapPropertySource {name='myProperties'}` ([#37540](https://github.com/spring-projects/spring-framework/issues/37540)). Previously, if DEBUG logging was enabled for the concrete `PropertySource` implementation, the output additionally included the identity hash code and the `toString()` representation of the underlying source object. If you relied on that verbose output, for example for troubleshooting, use `getSource()` or, for an `EnumerablePropertySource`, `getPropertyNames()` explicitly instead.
+
 #### JAXB message converter auto-detection
 
 We noticed that the JAXB message converter can consume a lot of CPU resources at runtime, even if XML isn't being used by the application. The `"jakarta.xml.bind:jakarta.xml.bind-api"` dependency is very common in Servlet applications and is often auto-detected by `HttpMessageConverters` as a valid choice.
