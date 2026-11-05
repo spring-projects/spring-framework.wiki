@@ -90,6 +90,11 @@ The Spring TestContext Framework now reliably detects _default_ context configur
 
 Since Spring Framework 7.0.6, a warning is logged whenever such default context configuration is detected but ignored, which helps to identify affected tests before upgrading. If you do not want such configuration to be processed, you can apply `@ContextConfiguration` only where you actually want such classes to be processed, remove the `@Configuration` declaration, or move static nested `@Configuration` classes to standalone top-level classes. See the [Default Context Configuration](https://docs.spring.io/spring-framework/reference/7.1-SNAPSHOT/testing/testcontext-framework/ctx-management/default-config.html) section of the reference manual for details.
 
+#### Classpath root rejected as a static resource location
+
+Configuring the root of the classpath (`"classpath:"` or `"classpath:/"`) as a location for static resources in Spring MVC or WebFlux now fails at startup with an `IllegalArgumentException` ([#36695](https://github.com/spring-projects/spring-framework/issues/36695)). Such a location exposes every resource on the classpath, including application classes and configuration files. Configure a dedicated folder such as `"classpath:/static/"` instead.
+
+
 ### Deprecations
 
 * As announced in [the state of HTTP clients in Spring](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) blog post, `RestTemplate` and related types are formally deprecated as of 7.1. Their actual removal is scheduled for Spring Framework 8.0 (not yet scheduled).
