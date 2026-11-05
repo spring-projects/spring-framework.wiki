@@ -94,6 +94,17 @@ Since Spring Framework 7.0.6, a warning is logged whenever such default context 
 
 Configuring the root of the classpath (`"classpath:"` or `"classpath:/"`) as a location for static resources in Spring MVC or WebFlux now fails at startup with an `IllegalArgumentException` ([#36695](https://github.com/spring-projects/spring-framework/issues/36695)). Such a location exposes every resource on the classpath, including application classes and configuration files. Configure a dedicated folder such as `"classpath:/static/"` instead.
 
+#### Stricter MIME type parsing
+
+The `MimeType` and `MediaType` parser now follows the RFCs more closely ([#36729](https://github.com/spring-projects/spring-framework/issues/36729)). These values used to be accepted silently and are now rejected with an `InvalidMimeTypeException` / `InvalidMediaTypeException`:
+
+* Duplicate parameters, including names that differ only in case, such as `"text/plain;charset=UTF-8;CHARSET=ISO-8859-1"`. Before, the last value won.
+* Parameters without a value, such as `"text/plain;foo"`. Before, the parameter was dropped.
+
+On the server side, receiving an invalid "Accept" header leads to a HTTP `406` response. On the client side, reading a response with an invalid `"Content-Type"` header throws an `InvalidMediaTypeException`.
+
+The fix is to correct the application sending the header. If that's not possible, a Servlet `Filter` or a WebFlux `WebFilter` can rewrite the header before Spring reads it, for example by removing duplicate and empty parameters.
+
 
 ### Deprecations
 
