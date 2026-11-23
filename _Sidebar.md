@@ -8,7 +8,7 @@
 
 ## Release Notes
 
-**[[v7.1 (preview)|Spring-Framework-7.1-Release-Notes]]**
+**[[v7.1|Spring-Framework-7.1-Release-Notes]]**
 
 **[[v7.0|Spring-Framework-7.0-Release-Notes]]**
 
