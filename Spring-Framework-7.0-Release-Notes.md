@@ -82,6 +82,12 @@ If you discover that Spring-related integration tests in `@Nested` test class hi
 
 If you have developed a custom `TestExecutionListener` that overrides `prepareTestInstance(TestContext)` and that listener no longer works correctly with Spring Framework 7.0, you might need to modify the listener's implementation to look up the _current_ test class via `testContext.getTestInstance().getClass()` instead of `testContext.getTestClass()`. See the updated [Javadoc](https://docs.spring.io/spring-framework/docs/7.0.0/javadoc-api/org/springframework/test/context/TestExecutionListener.html#prepareTestInstance(org.springframework.test.context.TestContext)) for details.
 
+#### Mandatory Origin Checks in `WebSocketHttpRequestHandler`
+
+`WebSocketHttpRequestHandler` now enforces a same origin policy be default if configured directly by the application (i.e. without the WebSocket or WebSocketMessageBroker config). If needed, applications should configure the handler with an `OriginHandshakeInterceptor` that allows handshake requests from origins that should be allowed.
+
+
+
 ### Deprecations
 
 * `RestTemplate` was previously declared as "feature complete". As of Spring Framework 7.0, we have deprecated this type in our reference documentation, and we will mark it as officially `@Deprecated` in Spring Framework 7.1. See ["the state of HTTP clients" blog post](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring) for more details.
