@@ -1,14 +1,11 @@
-
-> This is a preview page for Spring Framework 7.1.0, scheduled for November 2026.
-
 ## Upgrading From Spring Framework 7.0
 
 ### Baseline Upgrades
 
 This new generation raises its minimum requirements for the following:
 
-* [Jackson 3.1 for LTS support](https://github.com/FasterXML/jackson-future-ideas/discussions/84#discussioncomment-15465453)
-* Hibernate ORM 7.4 support; runtime compatibility with Hibernate ORM 7.1 and 7.2 is retained for the time being.
+* [Jackson 3.1 LTS baseline](https://github.com/FasterXML/jackson-future-ideas/discussions/84#discussioncomment-15465453); runtime compatibility with Jackson 3.2 and 3.3 for opt-in upgrades.
+* Hibernate ORM 7.4 support; runtime compatibility with Hibernate ORM 7.1, 7.2 and 7.3 is retained for the time being.
 * HtmlUnit 5.4 for the spring-test integration with MockMvc
 
 
@@ -19,6 +16,7 @@ This new generation raises its minimum requirements for the following:
 `HandlerMappingIntrospector` has been removed ([#36481](https://github.com/spring-projects/spring-framework/issues/36481)). This class was formerly for internal use by Spring Security to perform path checks aligned with Spring MVC. It also implemented `CorsConfigurationSource` to allow CORS checks based on `@CrossOrigin` annotations on controllers. As a result of the removal, applications may now experience the absence of a `CorsConfigurationSource` bean.
 
 `HandlerMappingIntrospector` was never intended for general use either directly or indirectly as `CorsConfigurationSource`. Generally as CORS checks are built into the `DispatcherServlet` there is no need to apply them anywhere else. Consequently there is no direct replacement. However, the Spring MVC config continues to expose a `PreFlightRequestHandler` bean (now `DefaultPreFlightRequestHandler`) to handle preflight requests early as those are not authenticated and possible to handle fully early within the filter chain.
+
 
 ### Breaking Changes
 
@@ -49,7 +47,6 @@ class JaxbConverterConfiguration implements WebMvcConfigurer {
 #### Default limits set for WebFlux multipart parsing
 
 `DefaultPartHttpMessageReader` now sets default limits for `maxDiskUsagePerPart` to 1MB and `maxParts` to 50 ([#36928](https://github.com/spring-projects/spring-framework/issues/36928)). Both had no default limits previously. The new default values align with default values set in Boot for Servlet applications and with Tomcat for the number of parts. Use `ServerCodecConfigurer` in the WebFlux config to register a `MultipartHttpMessageReader` that delegates to a customized `DefaultPartHttpMessageReader`.
-
 
 #### `ProblemDetail` "instance" field is no longer set automatically
 
@@ -115,6 +112,7 @@ The fix is to correct the application sending the header. If that's not possible
 * the Apache Derby project is retired since 2023 and this release deprecates its support.
 * `org.springframework.beans.PropertyAccessorUtils` has been deprecated in favor of the new `PropertyPath` type and its dedicated parser. This introduces a tighter grammar and parsing for bean property paths in general.
 
+
 ## New and Noteworthy
 
 ### JPA 4.0 and Hibernate 8.0 support
@@ -125,7 +123,8 @@ Spring Framework 7.1 extends its optional support for the upcoming JPA 4.0 and H
 - `PersistenceUnitInfo` implementations expose the new JPA 4.0 package and module descriptor discovery callbacks. Annotated `module-info` classes are discovered next to `package-info` classes ([#37316](https://github.com/spring-projects/spring-framework/issues/37316)).
 - `SpringBeanContainer` is aligned with the revised Hibernate 8.0 `BeanContainer` SPI, including lazy access to "bootstrap-safe" beans. This also fixes `MultiTenantConnectionProvider`, which Hibernate now retrieves as a managed bean ([#37381](https://github.com/spring-projects/spring-framework/issues/37381)).
 
-Existing applications can already run against Hibernate 8.0 on Spring Framework 7.0.10, which provides the same behavior as with JPA 3.2 and Hibernate 7.x ([#37315](https://github.com/spring-projects/spring-framework/issues/37315)). The new JPA 4.0 features need 7.1.
+Existing applications can already run against Hibernate 8.0 on Spring Framework 7.0.11, which provides the same behavior as with JPA 3.2 and Hibernate 7.x ([#37315](https://github.com/spring-projects/spring-framework/issues/37315)). The new JPA 4.0 features need 7.1.
+
 
 ### HTTP QUERY support
 
