@@ -115,6 +115,11 @@ The fix is to correct the application sending the header. If that's not possible
 
 ## New and Noteworthy
 
+### `classpath*:` support for `ResourceLoader#getResource` with fully specified resource path
+
+A `getResource("classpath*:messages.properties")` call exposes a merged `Resource` handle with `InputStream` access to all same-named resources on the classpath now. This can be used in combination with `ReloadableResourceBundleMessageSource` and similar places where a single resource path needs to be configured but could potentially use a merged view on multiple resources of the same name on the classpath (deployed in separate jars).
+
+
 ### JPA 4.0 and Hibernate 8.0 support
 
 Spring Framework 7.1 extends its optional support for the upcoming JPA 4.0 and Hibernate ORM 8.0, building on the `EntityAgent` support from [#36025](https://github.com/spring-projects/spring-framework/issues/36025):
@@ -124,6 +129,19 @@ Spring Framework 7.1 extends its optional support for the upcoming JPA 4.0 and H
 - `SpringBeanContainer` is aligned with the revised Hibernate 8.0 `BeanContainer` SPI, including lazy access to "bootstrap-safe" beans. This also fixes `MultiTenantConnectionProvider`, which Hibernate now retrieves as a managed bean ([#37381](https://github.com/spring-projects/spring-framework/issues/37381)).
 
 Existing applications can already run against Hibernate 8.0 on Spring Framework 7.0.11, which provides the same behavior as with JPA 3.2 and Hibernate 7.x ([#37315](https://github.com/spring-projects/spring-framework/issues/37315)). The new JPA 4.0 features need 7.1.
+
+
+### JdbcClient batch update support
+
+`JdbcClient` provides a fluent API variant for batch updates now, superseding the rather basic `batchUpdate` support on `JdbcTemplate` and therefore removing one of the few remaining reasons to use `JdbcTemplate` directly.
+
+```java
+this.jdbcClient.sql("insert into t_actor (first_name, last_name) values (:firstName, :lastName)")
+	.batch()
+		.entry(entry -> entry.param("firstName", "Leonor").param("lastName", "Watling"))
+		.entry(entry -> entry.param("firstName", "Christian").param("lastName", "Bale"))
+	.update();
+```
 
 
 ### HTTP QUERY support
@@ -149,7 +167,6 @@ public class TestController {
   public record Project (String name, String id) {
 
   }
-
 }
 ```
 
