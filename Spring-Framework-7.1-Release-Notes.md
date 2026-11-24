@@ -120,6 +120,11 @@ The fix is to correct the application sending the header. If that's not possible
 A `getResource("classpath*:messages.properties")` call exposes a merged `Resource` handle with `InputStream` access to all same-named resources on the classpath now. This can be used in combination with `ReloadableResourceBundleMessageSource` and similar places where a single resource path needs to be configured but could potentially use a merged view on multiple resources of the same name on the classpath (deployed in separate jars).
 
 
+### Bean presence checks in `BeanRegistrar` implementations
+
+`BeanRegistry` exposes various `containsBean` methods for potential use in custom `BeanRegistrar` implementations. This enables simple conditional registration checks in reusable registrars, similar to custom code registering beans on a `BeanDefinitionRegistry` or on a `GenericApplicationContext`.
+
+
 ### Hibernate Validator 9.2 support
 
 Spring Framework 7.1.1 supports the just-released Hibernate Validator 9.2 including its new `BeanProvider` mechanism, automatically adapted to the containing `ApplicationContext`: see [#37562](https://github.com/spring-projects/spring-framework/issues/37562).
