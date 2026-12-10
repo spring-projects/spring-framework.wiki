@@ -115,7 +115,7 @@ If your application binds request parameters that are nested more than 5 levels 
 
 The limit applies to the names of the values being bound. It does not apply to request bodies such as JSON or to nested fields accessed via the `BindingResult`, for example when reporting validation errors.
 
-Note that the default of 5 for web data binding and the `400` response apply as of 7.1.1. In 7.1.0, the default limit was 100 in all cases, and a request parameter that exceeded it was ignored.
+Note that the default of 5 for web data binding and the `400` response apply as of 7.1.1. In 7.1.0, the default limit was 100 in all cases, and a request parameter that exceeded it was ignored for property binding and resulted in a `500` response for constructor binding.
 
 
 ### Deprecations
