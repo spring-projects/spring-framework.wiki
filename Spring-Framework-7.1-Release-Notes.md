@@ -102,6 +102,21 @@ On the server side, receiving an invalid "Accept" header leads to a HTTP `406` r
 
 The fix is to correct the application sending the header. If that's not possible, a Servlet `Filter` or a WebFlux `WebFilter` can rewrite the header before Spring reads it, for example by removing duplicate and empty parameters.
 
+#### Maximum nesting depth for data binding
+
+Data binding now limits the nesting depth of property paths, which had no limit previously ([#37252](https://github.com/spring-projects/spring-framework/issues/37252), [#37842](https://github.com/spring-projects/spring-framework/issues/37842), [#37845](https://github.com/spring-projects/spring-framework/issues/37845)). The nesting depth is the number of intermediate properties in a path; for example, `address.country.name` has a nesting depth of 2.
+
+* For web data binding via a `WebDataBinder`, the name of a request parameter may have a nesting depth of at most 5 by default.
+* For a plain `DataBinder` or `BeanWrapper`, as well as for constructor binding, the default limit is 100.
+
+A request parameter that exceeds the limit and begins with a property of the target object results in a `400 Bad Request` response in Spring MVC and WebFlux ([#37844](https://github.com/spring-projects/spring-framework/issues/37844)). Request parameters that do not correspond to a property of the target object are still ignored.
+
+If your application binds request parameters that are nested more than 5 levels deep, raise the limit via `setMaxNestedPathDepth()` on the `WebDataBinder`, for example in an `@InitBinder` method within a `@ControllerAdvice` class, or via `ConfigurableWebBindingInitializer`. The limit for constructor binding is configured separately via `setMaxNestedConstructorDepth()`.
+
+The limit applies to the names of the values being bound. It does not apply to request bodies such as JSON or to nested fields accessed via the `BindingResult`, for example when reporting validation errors.
+
+Note that the default of 5 for web data binding and the `400` response apply as of 7.1.1. In 7.1.0, the default limit was 100 in all cases, and a request parameter that exceeded it was ignored.
+
 
 ### Deprecations
 
